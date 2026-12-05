@@ -1,0 +1,16 @@
+<parts>
+  <part id="persons" share="CEWebS:persons" schema="persons.rng">
+    <description xml:lang="de">
+      <short>Benutzer</short>
+      <long>Die Benutzer werden von mehreren Services gemeinsam verwendet.</long>
+    </description>
+    <xml>persons.xml</xml>
+  </part>  
+  <part id="strings" schema="strings.rng">
+    <description xml:lang="de">
+      <short>Strings</short>
+      <long>Übersetzungen der Texte und Bedienelemente</long>
+    </description>
+    <xml>strings.xml</xml>
+  </part>  
+</parts>

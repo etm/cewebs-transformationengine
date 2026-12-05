@@ -1,0 +1,106 @@
+<element cewebs:uiversion="1.2" name="persons" datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes" xmlns="http://relaxng.org/ns/structure/1.0" xmlns:cewebs="http://www.cewebs.org">
+  <cewebs:ui>
+    <cewebs:heading>Benutzer</cewebs:heading>
+    <cewebs:text>Hier können Sie die Personen anlegen/loeschen/editieren, welche zum Zugriff auf diese Seite berechtigt sind.
+
+Das Feld '''ADMIN''' hat folgende Bedeutung:
+* '''true''' ... Administrator. Darf alles.
+* '''limited''' ... Darf Reports abfragen, ansonsten im Zweifelsfall gar nichts. E.g. Tutor.
+* '''false''' ... Darf arbeiten. E.g. Student.
+
+Die Felder '''Gruppe''' und '''Team''' sind e.g. fuer parallele LV's bzw. Teamarbeit innerhalb von LV's gedacht.</cewebs:text>
+  </cewebs:ui>
+  <zeroOrMore>
+    <cewebs:ui>
+      <cewebs:list sortable="true">
+        <cewebs:column label="ID">@id</cewebs:column>
+        <cewebs:column label="Name">@name</cewebs:column>
+        <cewebs:column label="Email">@email</cewebs:column>
+        <cewebs:column label="Admin">@admin</cewebs:column>
+        <cewebs:column label="Gruppe">@group</cewebs:column>
+        <cewebs:column label="Team">@team</cewebs:column>
+      </cewebs:list>  
+    </cewebs:ui>
+    <element name="person">
+      <cewebs:ui>
+        <cewebs:heading>Benutzer</cewebs:heading>
+        <cewebs:text>Eine berechtige Person.
+
+Das Feld '''ADMIN''' hat folgende Bedeutung:
+* '''true''' ... Administrator. Darf alles.
+* '''limited''' ... Darf Reports abfragen, ansonsten im Zweifelsfall gar nichts. E.g. Tutor.
+* '''false''' ... Darf arbeiten. E.g. Student.
+
+Die Felder '''Gruppe''' und '''Team''' sind e.g. fuer parallele LV's bzw. Teamarbeit innerhalb von LV's gedacht.</cewebs:text>
+      </cewebs:ui>
+      <attribute name="id">
+        <cewebs:ui>
+          <cewebs:label>User:</cewebs:label>
+          <cewebs:unique/>
+        </cewebs:ui>
+        <data type="string">
+          <param name="pattern">[\w@.]+</param>
+        </data>
+      </attribute>
+      <optional>
+        <attribute name="internal">
+          <cewebs:ui>
+            <cewebs:label>Interne Uni ID:</cewebs:label>
+          </cewebs:ui>
+          <data type="string">
+            <param name="pattern">.+</param>
+          </data>
+        </attribute>
+      </optional>  
+      <attribute name="name">
+        <cewebs:ui>
+          <cewebs:label>Vor-/Zuname:</cewebs:label>
+        </cewebs:ui>
+        <data type="string">
+          <param name="pattern">.+</param>
+        </data>
+      </attribute>
+      <attribute name="email">
+        <cewebs:ui>
+          <cewebs:label>Email:</cewebs:label>
+        </cewebs:ui>
+        <data type="string">
+          <param name="pattern">([^@]+@[^\.]+\..+)?</param>
+        </data>
+      </attribute>
+      <optional>
+        <attribute name="pass">
+          <cewebs:ui>
+            <cewebs:label>Pass:</cewebs:label>
+          </cewebs:ui>
+          <data type="string">
+            <param name="pattern">.+</param>
+          </data>
+        </attribute>
+      </optional>
+      <attribute name="admin">
+        <cewebs:ui>
+          <cewebs:label>Admin:</cewebs:label>
+        </cewebs:ui>
+        <choice>
+          <value>true</value>
+          <value>limited</value>
+          <value>false</value>
+        </choice> 
+      </attribute>
+      <attribute name="group">
+        <cewebs:ui>
+          <cewebs:label>Gruppe:</cewebs:label>
+          <cewebs:unique/>
+        </cewebs:ui>
+        <data type="string"/>
+      </attribute>
+      <attribute name="team">
+        <cewebs:ui>
+          <cewebs:label>Team:</cewebs:label>
+        </cewebs:ui>
+        <data type="string"/>
+      </attribute>
+    </element> 
+  </zeroOrMore>
+</element>

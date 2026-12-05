@@ -1,0 +1,674 @@
+<?xml version="1.0"?>
+<element cewebs:uiversion="1.2" xmlns="http://relaxng.org/ns/structure/1.0" xmlns:cewebs="http://www.cewebs.org" name="strings" datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes">
+  <cewebs:ui xml:lang="de">
+    <cewebs:heading>Strings</cewebs:heading>
+    <cewebs:text>Hier finden Sie alle Strings/Texte die das Service verwendet.</cewebs:text>
+  </cewebs:ui>
+  <oneOrMore>
+    <cewebs:ui xml:lang="de">
+      <cewebs:text><![CDATA[
+        Unten finden Sie eine Tabelle der für dieses Service verfügbaren Sprachen.
+        Beispiele: <em>en</em> steht, <em>de</em> für Deutsch.
+        Weitere Erklärungen und eine Tabelle der möglichen Sprachen.
+      ]]></cewebs:text>
+      <cewebs:list>
+        <cewebs:column label="Sprache">@xml:lang</cewebs:column>
+      </cewebs:list>
+    </cewebs:ui>
+    <element name="strings">
+      <cewebs:ui xml:lang="de">
+        <cewebs:heading>Strings</cewebs:heading>
+        <cewebs:text>Hier finden Sie alle Strings/Texte die das Service f&#xFC;r eine bestimmte Sprache vorhanden sein m&#xFC;ssen. Sie k&#xF6;nnen dieses Texte nach belieben anpassen. In allen Feldern is WIKI Markup m&#xF6;glich.</cewebs:text>
+      </cewebs:ui>
+      <attribute name="xml:lang">
+        <cewebs:ui>
+          <cewebs:label>Sprache:</cewebs:label>
+          <cewebs:unique/>
+        </cewebs:ui>
+        <data type="string">
+          <param name="pattern">[a-z]{2}(-[a-z]{2})?</param>
+        </data>
+      </attribute>
+      <element name="description">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>Beschreibung (Meta) f&#xFC;r Suchmaschinen</cewebs:label>
+        </cewebs:ui>
+        <data type="string"/>
+      </element>
+      <element name="title1">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>Haupt&#xFC;berschrift</cewebs:label>
+        </cewebs:ui>
+        <data type="string">
+          <param name="maxLength">66</param>
+        </data>
+      </element>
+      <element name="title2">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>Unter&#xFC;berschrift</cewebs:label>
+        </cewebs:ui>
+        <data type="string">
+          <param name="maxLength">132</param>
+        </data>
+      </element>
+      <element name="logout">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>Logout Men&#xFC;punkt</cewebs:label>
+        </cewebs:ui>
+        <data type="string">
+          <param name="maxLength">15</param>
+        </data>
+      </element>
+      <element name="name">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>Name in der Titelleiste</cewebs:label>
+        </cewebs:ui>
+        <data type="string">
+          <param name="maxLength">20</param>
+        </data>
+      </element>
+      <element name="contact">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>Kontakt</cewebs:label>
+        </cewebs:ui>
+        <data type="string">
+          <param name="maxLength">120</param>
+        </data>
+      </element>
+      <element name="info">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>Beschreibung des Login</cewebs:label>
+        </cewebs:ui>
+        <data type="string"/>
+      </element>
+      <element name="username">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>Benutzername</cewebs:label>
+        </cewebs:ui>
+        <data type="string">
+          <param name="maxLength">30</param>
+        </data>
+      </element>
+      <element name="password">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>Passwort</cewebs:label>
+        </cewebs:ui>
+        <data type="string">
+          <param name="maxLength">30</param>
+        </data>
+      </element>
+      <element name="login">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>Login Button</cewebs:label>
+        </cewebs:ui>
+        <data type="string">
+          <param name="maxLength">30</param>
+        </data>
+      </element>
+      <element name="administration">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>Administrations Men&#xFC;punkt</cewebs:label>
+        </cewebs:ui>
+        <data type="string">
+          <param name="maxLength">15</param>
+        </data>
+      </element>
+      <element name="administration_config">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>Ein Service konfigurieren</cewebs:label>
+        </cewebs:ui>
+        <data type="string">
+          <param name="maxLength">20</param>
+        </data>
+      </element>
+      <element name="change">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>"Passwort &#xC4;ndern" Men&#xFC;punkt</cewebs:label>
+        </cewebs:ui>
+        <data type="string">
+          <param name="maxLength">15</param>
+        </data>
+      </element>
+      <element name="identify">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>Login Men&#xFC;punkt</cewebs:label>
+        </cewebs:ui>
+        <data type="string">
+          <param name="maxLength">15</param>
+        </data>
+      </element>
+      <element name="public">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>Angemeldet f&#xFC;r die Session</cewebs:label>
+        </cewebs:ui>
+        <data type="string"/>
+      </element>
+      <element name="home">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>F&#xFC;r immer angemeldet</cewebs:label>
+        </cewebs:ui>
+        <data type="string"/>
+      </element>
+      <element name="failed">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>Login nicht erfolgreich</cewebs:label>
+        </cewebs:ui>
+        <data type="string"/>
+      </element>
+      <element name="blocked">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>Zu viele Versuche</cewebs:label>
+        </cewebs:ui>
+        <data type="string"/>
+      </element>
+      <element name="sender">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>Sender von Passwort Mails</cewebs:label>
+        </cewebs:ui>
+        <data type="string">
+          <param name="maxLength">100</param>
+        </data>
+      </element>
+      <element name="send">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>"Passwort Senden" Button</cewebs:label>
+        </cewebs:ui>
+        <data type="string">
+          <param name="maxLength">30</param>
+        </data>
+      </element>
+      <element name="sendinfo">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>Beschreibung der "Passwort Senden" Maske</cewebs:label>
+        </cewebs:ui>
+        <data type="string"/>
+      </element>
+      <element name="sendnotfound">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>Benutzer nicht gefunden</cewebs:label>
+        </cewebs:ui>
+        <data type="string"/>
+      </element>
+      <element name="sendthanks">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>Passwort-eMail m&#xFC;sste gleich eintreffen</cewebs:label>
+        </cewebs:ui>
+        <data type="string"/>
+      </element>
+      <element name="sendnothanks">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>Passwort-eMail unmöglich, Passwort unbekannt</cewebs:label>
+        </cewebs:ui>
+        <data type="string"/>
+      </element>
+      <element name="sendsubject">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>Subject der Passwort Mail</cewebs:label>
+        </cewebs:ui>
+        <data type="string">
+          <param name="maxLength">50</param>
+        </data>
+      </element>
+      <element name="sendmessage">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>Body der Passwort Mail (2 mal %s, Name, Link)</cewebs:label>
+        </cewebs:ui>
+        <data type="string"/>
+      </element>
+      <element name="sendinvalid">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>Link in der Passwort Mail abgelaufen</cewebs:label>
+        </cewebs:ui>
+        <data type="string"/>
+      </element>
+      <element name="passchangeinfo">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>Beschreibung "Passwort &#xC4;ndern" Maske</cewebs:label>
+        </cewebs:ui>
+        <data type="string"/>
+      </element>
+      <element name="oldpassword">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>Altes Passwort</cewebs:label>
+        </cewebs:ui>
+        <data type="string">
+          <param name="maxLength">30</param>
+        </data>
+      </element>
+      <element name="newpassword">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>Neues Passwort</cewebs:label>
+        </cewebs:ui>
+        <data type="string">
+          <param name="maxLength">30</param>
+        </data>
+      </element>
+      <element name="repeatpassword">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>Passwort wiederholen</cewebs:label>
+        </cewebs:ui>
+        <data type="string">
+          <param name="maxLength">30</param>
+        </data>
+      </element>
+      <element name="fieldsemptyerror">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>"Feld leer" Frage</cewebs:label>
+        </cewebs:ui>
+        <data type="string"/>
+      </element>
+      <element name="notthesamepasserror">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>"Beim neuen Passwort vertippt" Meldung</cewebs:label>
+        </cewebs:ui>
+        <data type="string"/>
+      </element>
+      <element name="passchangethanks">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>Neues Passwort gesetzt</cewebs:label>
+        </cewebs:ui>
+        <data type="string"/>
+      </element>
+      <element name="passchangeerror">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>"Beim alten Passwort vertippt" Meldung</cewebs:label>
+        </cewebs:ui>
+        <data type="string"/>
+      </element>
+      <element name="youarehere">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>Breadcrumb Label</cewebs:label>
+        </cewebs:ui>
+        <data type="string">
+          <param name="maxLength">100</param>
+        </data>
+      </element>
+      <element name="report">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>Reports Men&#xFC;punkt</cewebs:label>
+        </cewebs:ui>
+        <data type="string">
+          <param name="maxLength">15</param>
+        </data>
+      </element>
+      <element name="reports">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>L&#xDC;berschrift Reports</cewebs:label>
+        </cewebs:ui>
+        <data type="string">
+          <param name="maxLength">50</param>
+        </data>
+      </element>
+      <element name="reports_desc">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>Beschreibung Reports</cewebs:label>
+        </cewebs:ui>
+        <data type="string"/>
+      </element>
+      <element name="reportsfor">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>Reports f&#xFC;r</cewebs:label>
+        </cewebs:ui>
+        <data type="string">
+          <param name="maxLength">50</param>
+        </data>
+      </element>
+      <element name="search">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>Suche Label</cewebs:label>
+        </cewebs:ui>
+        <data type="string">
+          <param name="maxLength">30</param>
+        </data>
+      </element>
+      <element name="searchresults">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>Suchergebnisse (%s f&#xFC;r Suchbegriff)</cewebs:label>
+        </cewebs:ui>
+        <data type="string">
+          <param name="maxLength">50</param>
+        </data>
+      </element>
+      <element name="nosearchresults">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>Keine Suchergebnisse</cewebs:label>
+        </cewebs:ui>
+        <data type="string"/>
+      </element>
+      <element name="searchscore">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>Score (%f  mf&#xFC;r Zahl)</cewebs:label>
+        </cewebs:ui>
+        <data type="string">
+          <param name="maxLength">30</param>
+        </data>
+      </element>
+      <element name="config">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>&#xDC;berschrift f&#xFC;r Konfiguration allg. Teile</cewebs:label>
+        </cewebs:ui>
+        <data type="string">
+          <param name="maxLength">50</param>
+        </data>
+      </element>
+      <element name="config_desc">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>Beschreibung was "K. allg. Teil" meint</cewebs:label>
+        </cewebs:ui>
+        <data type="string"/>
+      </element>
+      <element name="services">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>Services Abonnieren</cewebs:label>
+        </cewebs:ui>
+        <data type="string">
+          <param name="maxLength">40</param>
+        </data>
+      </element>
+      <element name="services_desc">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>Beschreibung was "S. Abo." meint</cewebs:label>
+        </cewebs:ui>
+        <data type="string"/>
+      </element>
+      <element name="services_new">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>Neues Service</cewebs:label>
+        </cewebs:ui>
+        <data type="string">
+          <param name="maxLength">30</param>
+        </data>
+      </element>
+      <element name="services_available">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>Verf&#xFC;gbare Services</cewebs:label>
+        </cewebs:ui>
+        <data type="string"/>
+      </element>
+      <element name="services_del">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>Service entfernen</cewebs:label>
+        </cewebs:ui>
+        <data type="string">
+          <param name="maxLength">100</param>
+        </data>
+      </element>
+      <element name="services_rename">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>Icon Service umbenennen</cewebs:label>
+        </cewebs:ui>
+        <data type="string">
+          <param name="maxLength">100</param>
+        </data>
+      </element>
+      <element name="services_lock">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>Icon Service sperren/entsperren</cewebs:label>
+        </cewebs:ui>
+        <data type="string">
+          <param name="maxLength">100</param>
+        </data>
+      </element>
+      <element name="services_del_it">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>Prompt Service wirklich l&#xF6;schen</cewebs:label>
+        </cewebs:ui>
+        <data type="string"/>
+      </element>
+      <element name="services_del_yes">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>Input Service wirklich kl&#xF6;schen</cewebs:label>
+        </cewebs:ui>
+        <data type="string">
+          <param name="maxLength">20</param>
+        </data>
+      </element>
+      <element name="menupoints">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>&#xDC;berschrift Men&#xFC;punkte</cewebs:label>
+        </cewebs:ui>
+        <data type="string">
+          <param name="maxLength">50</param>
+        </data>
+      </element>
+      <element name="menupoints_desc">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>Beschreibung Men&#xFC;punkte</cewebs:label>
+        </cewebs:ui>
+        <data type="string"/>
+      </element>
+      <element name="menupoints_new">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>Label Men&#xFC;punkt erstellen</cewebs:label>
+        </cewebs:ui>
+        <data type="string">
+          <param name="maxLength">50</param>
+        </data>
+      </element>
+      <element name="menupoints_del_it">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>Prompt Men&#xFC;punkt l&#xF6;schen</cewebs:label>
+        </cewebs:ui>
+        <data type="string"/>
+      </element>
+      <element name="menupoints_order">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>Icon Reihenfolge</cewebs:label>
+        </cewebs:ui>
+        <data type="string">
+          <param name="maxLength">100</param>
+        </data>
+      </element>
+      <element name="menupoints_indent">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>Label Einr&#xFC;ckung</cewebs:label>
+        </cewebs:ui>
+        <data type="string">
+          <param name="maxLength">50</param>
+        </data>
+      </element>
+      <element name="menupoints_save_order">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>Button Reihenfolge speichern</cewebs:label>
+        </cewebs:ui>
+        <data type="string">
+          <param name="maxLength">50</param>
+        </data>
+      </element>
+      <element name="menupoints_add">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>&#xDC;berschrift Men&#xFC;punkt hinzuf&#xFC;gen</cewebs:label>
+        </cewebs:ui>
+        <data type="string">
+          <param name="maxLength">50</param>
+        </data>
+      </element>
+      <element name="menupoints_add_desc">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>Beschrreibung Men&#xFC;punkt hinzuf&#xFC;gen</cewebs:label>
+        </cewebs:ui>
+        <data type="string"/>
+      </element>
+      <element name="menupoints_add_name">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>&#xDC;berschrift Kurzbezeichnung</cewebs:label>
+        </cewebs:ui>
+        <data type="string">
+          <param name="maxLength">50</param>
+        </data>
+      </element>
+      <element name="menupoints_add_name_desc">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>Beschreibung Kurzbezeichnung</cewebs:label>
+        </cewebs:ui>
+        <data type="string"/>
+      </element>
+      <element name="menupoints_add_ltexts">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>&#xDC;berschrift Beschriftungen Men&#xFC;punkt</cewebs:label>
+        </cewebs:ui>
+        <data type="string">
+          <param name="maxLength">150</param>
+        </data>
+      </element>
+      <element name="menupoints_add_ltexts_desc">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>Beschreibung Beschriftungen Men&#xFC;punkt</cewebs:label>
+        </cewebs:ui>
+        <data type="string"/>
+      </element>
+      <element name="menupoints_add_ltexts_add">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>Button Beschriftung hinzuf&#xFC;gen</cewebs:label>
+        </cewebs:ui>
+        <data type="string">
+          <param name="maxLength">50</param>
+        </data>
+      </element>
+      <element name="menupoints_add_ltexts_remove">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>Button Beschriftung entfernen</cewebs:label>
+        </cewebs:ui>
+        <data type="string">
+          <param name="maxLength">50</param>
+        </data>
+      </element>
+      <element name="menupoints_add_service">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>&#xDC;berschrift Service</cewebs:label>
+        </cewebs:ui>
+        <data type="string">
+          <param name="maxLength">100</param>
+        </data>
+      </element>
+      <element name="menupoints_add_service_desc">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>Beschreibung Service</cewebs:label>
+        </cewebs:ui>
+        <data type="string"/>
+      </element>
+      <element name="menupoints_save">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>Button mMen&#xFC;punkt Sspeichern</cewebs:label>
+        </cewebs:ui>
+        <data type="string">
+          <param name="maxLength">50</param>
+        </data>
+      </element>
+      <element name="menupoints_add_entry_point_wait">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>Ajax warten bis Einstiegspunkte geladen</cewebs:label>
+        </cewebs:ui>
+        <data type="string">
+          <param name="maxLength">150</param>
+        </data>
+      </element>
+      <element name="menupoints_add_error_name">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>Fehlermeldung Kurzbezeichnung</cewebs:label>
+        </cewebs:ui>
+        <data type="string"/>
+      </element>
+      <element name="menupoints_add_error_text">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>Fehlermeldung Beschriftung</cewebs:label>
+        </cewebs:ui>
+        <data type="string"/>
+      </element>
+      <element name="menupoints_add_error_language">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>Fehlermeldung Sprache</cewebs:label>
+        </cewebs:ui>
+        <data type="string"/>
+      </element>
+      <element name="cewebs_link_reveal">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>CEWebS-Link anzeigen</cewebs:label>
+        </cewebs:ui>
+        <data type="string">
+          <param name="maxLength">150</param>
+        </data>
+      </element>
+      <element name="cewebs_link_info">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>CEWebS-Links</cewebs:label>
+        </cewebs:ui>
+        <data type="string">
+          <param name="maxLength">150</param>
+        </data>
+      </element>
+      <element name="cewebs_link_info_desc">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>CEWebS-Links Beschreibung</cewebs:label>
+        </cewebs:ui>
+        <data type="string"/>
+      </element>
+      <element name="engine">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>Konfiguration Engine</cewebs:label>
+        </cewebs:ui>
+        <data type="string">
+          <param name="maxLength">150</param>
+        </data>
+      </element>
+      <element name="engine_desc">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>Konfiguration Engine Beschreibung</cewebs:label>
+        </cewebs:ui>
+        <data type="string"/>
+      </element>
+      <element name="registration_success">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>Registrierung erfolgreich (%s Repository)</cewebs:label>
+        </cewebs:ui>
+        <data type="string"/>
+      </element>
+      <element name="registration_error">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>Registrierung fehlgeschlagen (%s Repository)</cewebs:label>
+        </cewebs:ui>
+        <data type="string"/>
+      </element>
+      <element name="repository_down">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>Fehlermeldung Repository nicht erreichbar</cewebs:label>
+        </cewebs:ui>
+        <data type="string"/>
+      </element>
+      <element name="comment">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>Kommentar zum abbonierten Service</cewebs:label>
+        </cewebs:ui>
+        <data type="string"/>
+      </element>
+      <element name="comment_error">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>Fehlermeldung wenn kein Kommentar</cewebs:label>
+        </cewebs:ui>
+        <data type="string"/>
+      </element>
+      <element name="error">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>Fehlermeldung Service nicht erreichbar</cewebs:label>
+        </cewebs:ui>
+        <data type="string"/>
+      </element>
+      <element name="hyperlink">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>Link zu externer Seite</cewebs:label>
+        </cewebs:ui>
+        <data type="string">
+          <param name="maxLength">100</param>
+        </data>
+      </element>
+      <element name="spacer">
+        <cewebs:ui xml:lang="de">
+          <cewebs:label>Separator</cewebs:label>
+        </cewebs:ui>
+        <data type="string">
+          <param name="maxLength">100</param>
+        </data>
+      </element>
+    </element>
+  </oneOrMore>
+</element>

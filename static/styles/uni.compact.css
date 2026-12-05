@@ -1,0 +1,262 @@
+/* Please see the LICENSE.GPL file for copyright and distribution information */
+
+html, body {
+  height:100%;
+}
+
+body {
+  background-color:#FFFFFF;
+  margin:0;
+  padding:0;
+  font-family: Verdana, Helvetica, sans-serif;
+  font-size: 0.75em;
+  color: #000000;
+}
+
+/* Browser Bug, set textarea explicitly */
+textarea, input, select, button {
+  font-family: Verdana, Helvetica, sans-serif;
+  font-size: 1em;
+}
+
+textarea, input[type=text],  input[type=password] {
+  margin-top: 1px;
+  margin-bottom: 1px;
+  margin-right: 1px;
+  border: 1px solid #AAAAAA;
+}
+
+a:link    { color:#425d73; text-decoration:none; }
+a:visited { color:#425d73; text-decoration:none; }
+a:hover   { color:#000000; text-decoration:underline; }
+a:active  { color:#000000; text-decoration:underline; }
+
+#header {
+  border:0 none;
+  margin:0;
+  padding:0;
+  height:6.8em;
+}
+#header div.back {
+  position: absolute;
+  margin: 0;
+  padding: 0;
+  width:100%;
+  z-index: 11;
+  height: 5em;
+  background: #006699;
+}
+#header div.left {
+  position:absolute;
+  visibility:hidden;
+}
+#header div.left img {
+  visibility:hidden;
+}
+#header div.title {
+  position: absolute;
+  z-index: 14;
+  color:#FFFFFF;
+  padding-top: 0;
+  padding-left: 1em;
+}
+#header .title1 {
+  margin: 0;
+  padding: 0;
+  font-size: 1.3em;
+  white-space:nowrap;
+}
+#header .title2 {
+  margin: 0;
+  padding: 0;
+  padding-left: 1em;
+  font-size: 1em;
+  line-height: 1em;
+  white-space:nowrap;
+}
+#header div.search {
+  color:#ffffff;
+  margin: 0;
+  padding: 0;
+  text-align: right;
+  width:100%;
+  position: absolute;
+  top:5em;
+  z-index: 10;
+  background-color: #838583;
+  height:1.8em;
+  line-height:1.6em;
+}
+#header div.search form {
+  margin:0;
+  display:inline;
+}
+#header div.search form input {
+  margin-top:0.2em;
+  margin-right:0.2em;
+  border:0 none;
+  width: 8em;
+  text-align:right;
+}
+
+#header .hnav {
+  color:#000000;
+  margin: 0;
+  padding: 0;
+  right:0.2em;
+  text-align: right;
+  position: absolute;
+  z-index: 16;
+  top: 0em;
+  line-height:1.4em;
+}
+
+#header .hnav a:link    { color:#ffffff; text-decoration:none; }
+#header .hnav a:visited { color:#ffffff; text-decoration:none; }
+#header .hnav a:active  { color:#000000; text-decoration:underline; }
+#header .hnav a:hover   { color:#000000; text-decoration:underline; }
+
+#header div.bread {
+  color:#000000;
+  top: 3.5em;
+  margin: 0;
+  padding: 0;
+  left:1em;
+  position: absolute;
+  z-index: 17;
+  line-height:1.6em;
+}
+#header div.bread a:link    { color:#ffffff; text-decoration:none; }
+#header div.bread a:visited { color:#ffffff; text-decoration:none; }
+#header div.bread a:active  { color:#000000; text-decoration:underline; }
+#header div.bread a:hover   { color:#000000; text-decoration:underline; }
+
+#menu {
+  position:absolute;
+  background-color: #DEE3DE;
+  margin:0;
+  padding:0;
+  z-index:15;
+  left:0;
+  top:5em;
+  height:1.8em;
+  background-color: #838583;
+  white-space: nowrap;
+}
+
+#menu ul {
+  list-style: none;
+  white-space: nowrap;
+  margin:0;
+  padding:0.2em 0;
+  padding-left:1em;
+  color:#182831;
+}
+
+#menu li {
+  float:left;
+  white-space: nowrap;
+  padding:0;
+  margin:0;
+  color:#313431;
+  padding:0 0.5em;
+  padding-bottom:0.2em;
+  padding-top:0.07em;
+  height:1.6em;
+  vertical-align:top;
+}
+
+#menu ul li ul { display:none; }
+
+#menu li.menu:hover   { color:#006699; }
+
+#menu li a                            { display:inline; width:100%; }
+#menu li a:link                       { color:#000000; text-decoration:none; }
+#menu li a:visited                    { color:#000000; text-decoration:none; }
+#menu li a:hover                      { color:#ffffff; text-decoration:none; }
+#menu li a:active                     { color:#ffffff; text-decoration:none; }
+#menu li.theActiveMenuPoint a:link    { color:#006699; text-decoration:none; }
+#menu li.theActiveMenuPoint a:visited { color:#006699; text-decoration:none; }
+#menu li.theActiveMenuPoint a:hover   { color:#006699; text-decoration:none; }
+#menu li.theActiveMenuPoint a:active  { color:#006699; text-decoration:none; }
+#menu li.theActiveMenuPoint {
+  background-color: #ffffff;
+}
+
+#footer-left {
+  clear:both;
+  padding:0;
+  margin:0;
+  margin-left:1em;
+  white-space: nowrap;
+  height:1.8em;
+  line-height:1.6em;
+  z-index: 10001;
+  border:0 none;
+  background-color: #838583;
+  position:absolute;
+  left:0;
+  bottom:0;
+}
+#footer-right {
+  clear:both;
+  padding:0;
+  margin:0;
+  background-color: #838583;
+  white-space: nowrap;
+  height:1.8em;
+  line-height:1.6em;
+  text-align:right;
+  width:100%;
+  z-index: 10000;
+  border:0 none;
+  position:absolute;
+  left:0;
+  bottom:0;
+}
+
+#footer-right div  { margin-right:0.2em; }
+#footer-right span { }
+
+#footer-right a:link    { color:#FFFFFF; text-decoration:none; }
+#footer-right a:visited { color:#FFFFFF; text-decoration:none; }
+#footer-right a:hover   { color:#000000; text-decoration:underline; }
+#footer-right a:active  { color:#000000; text-decoration:underline; }
+#footer-left a:link     { color:#FFFFFF; text-decoration:none; }
+#footer-left a:visited  { color:#FFFFFF; text-decoration:none; }
+#footer-left a:active   { color:#000000; text-decoration:underline; }
+#footer-left a:hover    { color:#000000; text-decoration:underline; }
+
+#content { padding:1em; }
+
+#contentcontainer {
+  padding:0;
+  margin:0;
+  position:absolute;
+  z-index:8;
+  top:6.8em;
+  bottom:1.85em;
+  left:0;
+  right:0;
+  overflow:auto;
+}
+
+#debug                  { background-color: #DEE3DE; padding:0em 1em; margin:0; }
+#debug div.invisible    { display:none; }
+#debug div.visible      { display:inline; }
+#debug pre              {
+  white-space: pre-wrap;       /* css-3 */
+  white-space: -moz-pre-wrap !important;  /* Mozilla, since 1999 */
+  white-space: -pre-wrap;      /* Opera 4-6 */
+  white-space: -o-pre-wrap;    /* Opera 7 */
+  word-wrap: break-word;       /* Internet Explorer 5.5+ */
+  font-size:1.3em; margin:0; padding:0;
+}
+#debug table {
+  table-layout:fixed;
+  border-collapse:collapse;
+  border-spacing:0px;
+  border:0px none;
+  margin:0px;
+  padding:0px;
+}

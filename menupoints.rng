@@ -1,0 +1,27 @@
+<!-- service is the name of a service, hyperlink (command is the url), plain (only text) or spacer -->
+<grammar xmlns="http://relaxng.org/ns/structure/1.0" datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes">
+  <start>
+    <element name="menupoints">
+      <zeroOrMore><ref name="point"/></zeroOrMore>
+    </element>
+  </start>
+  <define name="point">
+    <element name="point">
+      <attribute name="name">
+        <data type="string"><param name="pattern">[a-z0-9]+</param></data>
+      </attribute>
+      <attribute name="service">
+        <data type="string"><param name="pattern">[a-z0-9]+</param></data>
+      </attribute>
+      <zeroOrMore>
+        <element name="text">
+          <attribute name="xml:lang"><data type="language"/></attribute>
+          <text/>
+        </element>
+      </zeroOrMore>
+      <element name="command"><text/></element>
+      <element name="parameters"><text/></element>
+      <zeroOrMore><ref name="point"/></zeroOrMore>
+    </element>
+  </define>
+</grammar>

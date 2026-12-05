@@ -1,0 +1,5 @@
+/* wider menu */
+@import url("uni.css");
+
+#menu { width:20em; }
+#contentcontainer { left:20em; }

@@ -1,0 +1,98 @@
+#!/usr/bin/ruby -W0
+# Please see the LICENSE.GPL file for copyright and distribution information
+require 'optparse'
+require 'cewebs-servicesbase/scaffold'
+
+remove = false
+ARGV.options { |opt|
+  opt.summary_indent = ' ' * 2
+  opt.banner = "Usage:\n#{opt.summary_indent}#{File.basename($0)} new DIR | site DIR WEBSITE KEY [URL] | passwd [-r] DIR WEBSITE USER\n"
+  opt.on('Options:')
+  opt.on('--help', '-h', 'This text') { puts opt; exit }
+  opt.on('--remove', '-r', 'Remove the password, the user can only log in with a mail account (see login in the engine.xml)') { remove = true }
+  opt.separator <<~END
+
+    new DIR                     scaffolds an engine. If DIR exists everything except its data is updated.
+
+    site DIR WEBSITE KEY [URL]  creates a website for the engine in DIR: CEWebSData, and links to index.html and
+                                static in DIR. The web server serves the directory WEBSITE, except for CEWebSData.
+                                It can be anywhere in the root of the web server (see engine.xml), also in other
+                                websites. KEY is printed by cewebs-aman addkey. URL is only necessary if the
+                                services are on another server.
+
+    passwd DIR WEBSITE USER     asks for a new password for the user, who is logged out everywhere.
+  END
+  opt.parse!
+}
+command, dir, website, arg, url = ARGV
+unless (command == 'new' && ARGV.length == 2) ||
+       (command == 'site' && arg =~ /\A\h{32}\z/ && (ARGV.length == 4 || (ARGV.length == 5 && url =~ /\Ahttps?:\/\//))) ||
+       (command == 'passwd' && ARGV.length == 4)
+  puts ARGV.options
+  exit 1
+end
+
+public = %w{index.html static}
+
+if command == 'new'
+  CEWebS::Scaffold::create(File.join(__dir__,'..','server'),dir,*public.map { |f| File.join(__dir__,'..',f) })
+  exit
+end
+
+require 'io/console'
+require 'cewebs-transformationengine/implementation'
+
+dir = File.expand_path(dir)
+CEWebS::data_dir = File.dirname(CEWebS::Scaffold::data(dir,'engine.xml'))
+
+if command == 'site'
+  website = File.expand_path(website)
+  data    = File.join(website,'CEWebSData')
+
+  name = Engine::Site::name(website) or abort "#{website} has to be in #{Engine::Site::root}, and can only contain letters, numbers, _, - and ."
+  # addresses of the engine
+  abort "#{website} can not be used" if %w{CEWebSEngine administration}.include?(name)
+  [data,*public.map { |f| File.join(website,f) }].each { |f| abort "#{f} already exists" if File.exist?(f) || File.symlink?(f) }
+
+  # the directory is public, but CEWebSData contains passwords and keys
+  FileUtils.mkdir_p(website)
+  Dir.mkdir(data,0700)
+  public.each { |f| FileUtils.ln_s(File.join(dir,f),website) }
+  FileUtils.cp(Dir.glob(CEWebS::data('Default','*')),data)
+
+  XML::Smart.modify(File.join(data,'custom.xml')) do |doc|
+    registry = doc.find('/custom/registries/registry').first
+    registry.attributes['authentication'] = arg
+    if url
+      {
+        'repository'     => 'aman/repository',
+        'notification'   => 'aman/notification',
+        'administration' => 'aman/delivery',
+        'report'         => 'rman/delivery'
+      }.each { |element,path| registry.find(element).first.text = "#{url.sub(/\/+\z/,'')}/#{path}" }
+    end
+  end
+
+  pass = SecureRandom.hex(6)
+  persons = XML::Smart.string('<persons/>')
+  persons.root.add('person',{ 'id' => 'admin', 'name' => 'Administrator', 'email' => '', 'pass' => CEWebS::Password::create(pass), 'admin' => 'true', 'group' => '1', 'team' => '1' })
+  File.write(File.join(data,'persons.xml'),persons.to_s,:perm => 0600)
+
+  puts "#{website}: login with user admin, password #{pass}"
+else
+  begin
+    site   = Engine::Site.new(Engine::Site::name(website).to_s)
+    person = site.person(arg) or abort "User #{arg} not found"
+    new = nil
+    unless remove
+      ask = lambda { |text| $stdin.tty? ? $stdin.getpass(text) : $stdin.gets.to_s.chomp }
+      new = ask.call('New password: ')
+      abort 'The password is empty' if new.strip == ''
+      abort 'The passwords are different' if $stdin.tty? && ask.call('Repeat: ') != new
+    end
+    site.password(person,new,nil)
+    puts "Password of #{person.attributes['id']} #{remove ? 'removed' : 'set'}"
+  rescue CEWebS::Error => e
+    abort e.message
+  end
+end

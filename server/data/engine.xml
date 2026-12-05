@@ -1,0 +1,11 @@
+<!--
+  sites: root of the web server, all directories below that contain CEWebSData are websites
+  smtp: for sending links for new passwords, not possible if host is empty
+  login: mail server that checks the passwords of users without a password in the persons.xml,
+         they can not log in if host is empty. It has to support STARTTLS
+-->
+<engine>
+  <sites root="/var/www"/>
+  <smtp host="" port="25"/>
+  <login host="" port="587"/>
+</engine>

@@ -1,0 +1,131 @@
+<!--
+  Everything the page of a site (index.html) needs. The user is identified by a cookie.
+
+  GET    /{site}/page                               user, texts, and menu. t is the current target
+  POST   /{site}/session                            login
+  DELETE /{site}/session                            logout
+  PUT    /{site}/password                           change password
+  POST   /{site}/password                           send a link for a new password by email
+  PUT    /{site}/reset                              set the new password, token is part of the link
+  GET    /{site}/content/{mode}/{command}           content of a service, mode is document, file or chunk.
+  POST   /{site}/content/{mode}/{command}           t is the target, parameters for the service start with CEWebS_
+  GET    /{site}/search                             pages in the cache that contain all words of q
+
+  For users that can see reports:
+  GET    /{site}/reports                            services that have reports
+
+  For administrators:
+  GET    /{site}/services                           repositories, subscribed and available services
+  POST   /{site}/services                           subscribe
+  PUT    /{site}/services/{service}                 lock or unlock
+  PUT    /{site}/services/{service}/comment         rename, also menu points with the same name
+  DELETE /{site}/services/{service}                 delete the service and all its data
+  GET    /{site}/services/{service}/entrypoints     pages menu points can link to
+  GET    /{site}/menu                               menu points
+  PUT    /{site}/menu                               replace all menu points, see menupoints.rng
+-->
+<description xmlns="http://riddl.org/ns/description/1.0" datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes">
+  <message name="all">
+    <zeroOrMore>
+      <choice>
+        <parameter name="*" type="string"/>
+        <parameter name="*" mimetype="*"/>
+      </choice>
+    </zeroOrMore>
+  </message>
+  <message name="target">
+    <optional>
+      <parameter name="t" type="string"/>
+    </optional>
+  </message>
+  <message name="login">
+    <parameter name="user" type="string"/>
+    <parameter name="password" type="string"/>
+    <parameter name="permanent" type="boolean"/>
+  </message>
+  <message name="password">
+    <parameter name="old" type="string"/>
+    <parameter name="new" type="string"/>
+  </message>
+  <message name="reset">
+    <parameter name="token" type="string"/>
+    <parameter name="new" type="string"/>
+  </message>
+  <message name="user">
+    <parameter name="user" type="string"/>
+  </message>
+  <message name="search">
+    <parameter name="q" type="string"/>
+  </message>
+  <message name="service">
+    <parameter name="registry" type="string"/>
+    <parameter name="id" type="integer"/>
+    <parameter name="comment" type="string"/>
+  </message>
+  <message name="comment">
+    <parameter name="comment" type="string"/>
+  </message>
+  <message name="lock">
+    <parameter name="locked" type="boolean"/>
+  </message>
+  <message name="menu">
+    <parameter name="menu" type="string"/>
+  </message>
+  <message name="xml">
+    <parameter name="result" mimetype="text/xml"/>
+  </message>
+  <message name="content">
+    <parameter name="result" mimetype="*"/>
+  </message>
+
+  <resource>
+    <resource>
+      <resource relative="page">
+        <get in="target" out="xml"/>
+      </resource>
+      <resource relative="session">
+        <post in="login"/>
+        <delete/>
+      </resource>
+      <resource relative="password">
+        <put in="password"/>
+        <post in="user"/>
+      </resource>
+      <resource relative="reset">
+        <put in="reset"/>
+      </resource>
+      <resource relative="content">
+        <resource>
+          <resource>
+            <get in="all" out="content"/>
+            <post in="all" out="content"/>
+          </resource>
+        </resource>
+      </resource>
+      <resource relative="search">
+        <get in="search" out="xml"/>
+      </resource>
+      <resource relative="reports">
+        <get out="xml"/>
+      </resource>
+      <resource relative="services">
+        <get out="xml"/>
+        <post in="service"/>
+        <resource>
+          <put in="lock"/>
+          <delete/>
+          <resource relative="comment">
+            <put in="comment"/>
+          </resource>
+          <resource relative="entrypoints">
+            <get out="xml"/>
+          </resource>
+        </resource>
+      </resource>
+      <resource relative="menu">
+        <get out="xml"/>
+        <put in="menu"/>
+      </resource>
+    </resource>
+  </resource>
+</description>

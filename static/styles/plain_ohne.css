@@ -1,0 +1,6 @@
+/* without menu */
+@import url("plain.css");
+
+body { font-family: Verdana, Helvetica, sans-serif; font-size: 0.75em; }
+#menu { display:none; }
+#contentcontainer { left:0; }

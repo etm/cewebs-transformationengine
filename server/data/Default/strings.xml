@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<strings>
+  <strings xml:lang="de">
+    <description>DC</description>
+    <title1>Development Client</title1>
+    <title2>One that reckoneth accounts all the day passeth not a single happy moment.</title2>
+    <logout>logout</logout>
+    <name>DC</name>
+    <contact>&#xA9; %Y J&#xFC;rgen Mangler</contact>
+    <info>Um diese Seite benutzen zu k&#xF6;nnen, m&#xFC;ssen Sie sich identifizieren! &amp;lt;i&amp;gt;Wichtig: Cookies m&#xFC;ssen aktiviert sein.&amp;lt;/i&amp;gt;
+  &amp;lt;ul&amp;gt;
+  &amp;lt;li&amp;gt;Falls Sie Ihr Probleme mit dem Login haben, wenden Sie sich an Ihren LV-Leiter.&amp;lt;/li&amp;gt;
+  &amp;lt;/ul&amp;gt;</info>
+    <username>Benutzername</username>
+    <password>Passwort</password>
+    <login>login</login>
+    <administration>admin</administration>
+    <administration_config>konfigurieren</administration_config>
+    <change>passwort</change>
+    <identify>Identifizieren</identify>
+    <public>Angemeldet bleiben, bis das Browser-Fenster geschlossen wird (etwa im Hörsaal).</public>
+    <home>Dauerhaft angemeldet bleiben (etwa zu Hause oder am eigenen Arbeitsplatz).</home>
+    <failed>Die Anmeldung ist fehlgeschlagen! &#xDC;berpr&#xFC;fen Sie Ihren Benutzernamen und Ihr Passwort.</failed>
+    <blocked>Zu viele Versuche! Bitte versuchen Sie es in 15 Minuten wieder.</blocked>
+    <sender>cewebs@localhost</sender>
+    <send>Link an mich senden!</send>
+    <sendinfo>Geben Sie bitte Ihren Login-Namen an.</sendinfo>
+    <sendnotfound>Diese/r Benutzer/in wurde nicht gefunden. &#xDC;berpr&#xFC;fen Sie ob Ihr Benutzer/innen/name richtig geschrieben war.</sendnotfound>
+    <sendthanks>Die eMail mit dem Link f&#xFC;r ein neues Passwort m&#xFC;sste in K&#xFC;rze bei Ihnen eintreffen.</sendthanks>
+    <sendnothanks>Das Passwort kann Ihnen &lt;strong&gt;NICHT&lt;/strong&gt; zugesendet werden.</sendnothanks>
+    <sendsubject>Passwort</sendsubject>
+    <sendmessage>%s,
+
+  mit diesem Link k&#xF6;nnen Sie innerhalb einer Stunde ein neues Passwort setzen:
+
+  %s</sendmessage>
+    <sendinvalid>Dieser Link ist nicht mehr g&#xFC;ltig.</sendinvalid>
+    <passchangeinfo>Bitte f&#xFC;llen Sie die Felder unten aus, um Ihr Passwort zu &#xE4;ndern.</passchangeinfo>
+    <oldpassword>Altes Passwort</oldpassword>
+    <newpassword>Neues Passwort</newpassword>
+    <repeatpassword>Passwort wiederholen</repeatpassword>
+    <fieldsemptyerror>Haben Sie ein Feld leergelassen?</fieldsemptyerror>
+    <notthesamepasserror>Sie haben sich beim neuen Passwort vertippt!</notthesamepasserror>
+    <passchangethanks>Ihr neues Passwort wurde gesetzt!</passchangethanks>
+    <passchangeerror>Sie haben sich beim alten Passwort vertippt!</passchangeerror>
+    <youarehere>Sie sind hier:</youarehere>
+    <report>reports</report>
+    <reports>Reports</reports>
+    <reports_desc>W&#xE4;hlen Sie eines der abbonierten Services, um zu den f&#xFC;r dieses Service verf&#xFC;gbaren Reports zu kommen.</reports_desc>
+    <reportsfor>Reports f&#xFC;r</reportsfor>
+    <search>Suchbegriff</search>
+    <searchresults>Suchergebnisse f&#xFC;r %s</searchresults>
+    <nosearchresults>F&#xFC;r diesen Suchbegriff wurden keine Ergebnisse gefunden.</nosearchresults>
+    <searchscore>(Score %6.4f)</searchscore>
+    <config>Allgemein</config>
+    <config_desc>Hier finden Sie Einstellungen, die alle Services gemeinsam haben, so unter anderem auch jene, die die Oberfl&#xE4;che (Engine) betreffen.</config_desc>
+    <services>Services</services>
+    <services_desc>Mit Services sind allgemeine Funktionseinheiten gemeint, wie etwa die M&#xF6;glichkeit, ein Wiki und ein Forum zu verwenden. 
+
+  Dabei ist zu &lt;strong&gt;beachten&lt;/strong&gt;, dass zwei verschiedene Men&#xFC;punkte auch auf dasselbe Service verweisen können. Unterschiedliche Men&#xFC;punkte k&#xF6;nnen etwa in einem Wiki auf zwei unterschiedliche Wiki-Seiten verweisen, oder etwa in einem Forum auf zwei unterschiedliche Threads.</services_desc>
+    <services_new>Service abonnieren</services_new>
+    <services_available>In den von Ihnen eingebundenen Repositories sind folgende Service verf&#xFC;gbar:</services_available>
+    <services_del>Service entfernen (alle angefallenen Daten werden gel&#xF6;scht)</services_del>
+    <services_rename>Service umbenennen</services_rename>
+    <services_lock>Service f&#xFC;r die Benutzung sperren/entsperren</services_lock>
+    <services_del_it>Wenn Sie dieses Service und alle angefallenen Daten wirklich l&#xF6;schen wollen, geben Sie bitte "Ja, ich will!" ein.</services_del_it>
+    <services_del_yes>Ja, ich will!</services_del_yes>
+    <menupoints>Men&#xFC;punkte</menupoints>
+    <menupoints_desc>Diese sind unabh&#xE4;ngig von den Services. Sie k&#xF6;nnen diese l&#xF6;schen, ohne Konsequenzen für die Services. Mehrere Men&#xFC;punkte k&#xF6;nnen auf ein Service verweisen (z.B. k&#xF6;nnen mehrere Men&#xFC;punkte auf mehrere Seiten in einem Wiki zeigen).</menupoints_desc>
+    <menupoints_new>Men&#xFC;punkt erstellen</menupoints_new>
+    <menupoints_del_it>Men&#xFC;punkt l&#xF6;schen?</menupoints_del_it>
+    <menupoints_order>Reihenfolge durch ziehen ver&#xE4;ndern</menupoints_order>
+    <menupoints_indent>Einr&#xFC;ckung ver&#xE4;ndern</menupoints_indent>
+    <menupoints_save_order>Reihenfolge speichern</menupoints_save_order>
+    <menupoints_add>Men&#xFC;punkt</menupoints_add>
+    <menupoints_add_desc>Die &lt;strong&gt;Beschriftung&lt;/strong&gt; eines Men&#xFC;punkts kann in mehreren Sprachen angegeben werden, außerdem brauchen Sie eine &lt;strong&gt;eindeutige Kurzbezeichung&lt;/strong&gt;, die Sie in &lt;em&gt;CEWebS://kurzbezeichnung/document/command&lt;/em&gt; Links verwenden k&#xF6;nnen, sowie einen &lt;strong&gt;Einstiegspunkt&lt;/strong&gt;.</menupoints_add_desc>
+    <menupoints_add_name>Kurzbezeichnung</menupoints_add_name>
+    <menupoints_add_name_desc>Eine Kurzbezeichnung darf nur aus Kleinbuchstaben und Zahlen bestehen und keine Sonderzeichen, diakritischen Zeichen oder Leerzeichen enthalten.</menupoints_add_name_desc>
+    <menupoints_add_ltexts>Beschriftungen (Paare bestehend aus: Sprache - Beschriftung)</menupoints_add_ltexts>
+    <menupoints_add_ltexts_desc>G&#xFC;ltige Sprachen w&#xE4;ren z.B. &lt;em&gt;en&lt;/em&gt;, &lt;em&gt;en-US&lt;/em&gt;, &lt;em&gt;de&lt;/em&gt;, &lt;em&gt;de-AT&lt;/em&gt; oder &lt;em&gt;fr&lt;/em&gt;
+  (weitere Informationen unter &lt;a href='http://www.w3.org/International/articles/bcp47/'&gt;Understanding the New Language Tags&lt;/a&gt;).
+  Ist im Browser eine andere Sprache eingestellt, wird automatisch immer der erste Eintrag verwendet.</menupoints_add_ltexts_desc>
+    <menupoints_add_ltexts_add>Beschriftung hinzuf&#xFC;gen</menupoints_add_ltexts_add>
+    <menupoints_add_ltexts_remove>Beschriftung entfernen</menupoints_add_ltexts_remove>
+    <menupoints_add_service>Service</menupoints_add_service>
+    <menupoints_add_service_desc>W&#xE4;hlen Sie hier ein Service und einen Einstiegspunkt. Ein Einstiegspunkt ist eine bestimmte Seite innerhalb eines Services: In einem Wiki kann ein Men&#xFC;punkt auf einen bestimmte Seite verweisen, statt auf die Standard-Hauptseite. In einem Forum kann ein Men&#xFC;punkt auf ein bestimmtes Thema verweisen, statt auf die Liste der Themen.</menupoints_add_service_desc>
+    <menupoints_save>Men&#xFC;punkt speichern</menupoints_save>
+    <menupoints_add_entry_point_wait>Bitte warten Sie, bis die Menüpunkte geladen wurden.</menupoints_add_entry_point_wait>
+    <menupoints_add_error_name>Kurzbezeichnung nur Kleinbuchstaben und Zahlen (a-z,0-9)!</menupoints_add_error_name>
+    <menupoints_add_error_text>Beschriftung nicht vergessen!</menupoints_add_error_text>
+    <menupoints_add_error_language>Sprache nicht korrekt! Bitte pr&#xFC;fen (z.B. de-DE).</menupoints_add_error_language>
+    <cewebs_link_reveal>anzeigen</cewebs_link_reveal>
+    <cewebs_link_info>CEWebS-Link abfragen</cewebs_link_info>
+    <cewebs_link_info_desc>CEWebS-Links f&#xFC;r einzelne Services k&#xF6;nnen hier abgefragt werden. CEWebS-Links sind nicht nur die Basis f&#xFC;r m&#xF6;gliche Men&#xFC;punkte, sondern k&#xF6;nnen auch im Wiki verwendet werden, um bestimmte Funktionalit&#xE4;ten in anderen Services zu verlinken.</cewebs_link_info_desc>
+    <engine>Webseite (Strings &amp; Sprachen)</engine>
+    <engine_desc>Header, Kontakt, Login-Text, ... konfigurieren.</engine_desc>
+    <registration_success>Engine wurde mit dem Repository "%s" verbunden.</registration_success>
+    <registration_error>Engine konnte nicht mit dem Repository "%s" verbunden werden.</registration_error>
+    <repository_down>Das Repository l&#xE4;uft zur Zeit nicht oder der Key des Repositories ist nicht mehr g&#xFC;ltig.</repository_down>
+    <comment>Bitte geben Sie eine kurze Beschreibung, wozu Sie dieses Service verwenden. Z.B. "Diskussionsforum", oder "LV-Leiterinnen Wiki".</comment>
+    <comment_error>Die Beschreibung des Services ist zwingend notwendig.</comment_error>
+    <error>Dieses Service ist zur Zeit nicht verf&#xFC;gbar.</error>
+    <hyperlink>Link zu externer Seite</hyperlink>
+    <spacer>Separator</spacer>
+  </strings>
+</strings>

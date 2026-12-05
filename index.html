@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>CEWebS</title>
+<script>
+  // requested before engine.js is loaded, which uses the answer. Has to be before the stylesheets
+  var CEWebS_page = fetch('/CEWebSEngine/' + (location.pathname.split('/').slice(1, -1).join(':') || ':') + '/page?' + new URLSearchParams({ t: new URLSearchParams(location.search).get('t') || '' }));
+</script>
+<link rel="shortcut icon" href="static/styles/CEWebS.ico" type="image/x-icon"/>
+<link rel="stylesheet" href="static/styles/content.css"/>
+<link rel="stylesheet" href="static/styles/print.css" media="print"/>
+<script src="static/js/engine.js" defer></script>
+<script src="static/js/administration.js" defer></script>
+</head>
+<body hidden>
+<div id="header">
+  <div class="back"></div>
+  <div class="title">
+    <h1 class="title1" id="title1"></h1>
+    <p class="title2" id="title2"></p>
+  </div>
+  <div class="bread"><span id="youarehere"></span> <span id="bread"></span></div>
+  <div class="hnav" id="hnav"></div>
+  <div class="search"></div>
+</div>
+
+<div id="menu"><ul id="points"></ul></div>
+
+<div id="contentcontainer">
+<div id="content"></div>
+</div>
+
+<div id="footer-right"><div id="access"></div></div>
+<div id="footer-left">^'d by CEWebS; Backup provided by PRISM; <span id="contact"></span></div>
+</body>
+</html>

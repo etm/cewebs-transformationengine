@@ -1,0 +1,246 @@
+/* Please see the LICENSE.GPL file for copyright and distribution information */
+
+html, body {
+  height:100%;
+}
+
+/* the big file is only loaded for characters that are not in the small one */
+@font-face {
+  font-family: adwaita-sans;
+  src: url(AdwaitaSans-Regular.ttf);
+  font-display: swap;
+}
+@font-face {
+  font-family: adwaita-sans;
+  src: url(AdwaitaSans-Latin.woff2) format("woff2");
+  font-display: swap;
+  unicode-range: U+0000-024F, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2190-2193, U+2212;
+}
+
+body {
+  background-color:#FFFFFF;
+  margin:0;
+  padding:0;
+  font-family: adwaita-sans;
+  color: #000000;
+}
+
+/* Browser Bug, set textarea explicitly */
+textarea, input, select, button {
+  font-family: Verdana, Helvetica, sans-serif;
+  font-size: 1em;
+}
+
+a:link    { color:#425d73; text-decoration:none; }
+a:visited { color:#425d73; text-decoration:none; }
+a:hover   { color:#000000; text-decoration:underline; }
+a:active  { color:#000000; text-decoration:underline; }
+
+#header {
+  border:0 none;
+  margin:0;
+  padding:0;
+  height: 1.8em;
+}
+/* only used by uni */
+#header div.back, #header div.title { display:none; }
+#header div.search {
+  color:#ffffff;
+  margin: 0;
+  padding: 0;
+  text-align: right;
+  width:100%;
+  position: absolute;
+  top:0em;
+  z-index: 15;
+  background-color: #838583;
+  height:1.8em;
+  line-height:1.6em;
+}
+#header div.search form {
+  margin:0;
+  display:inline;
+}
+#header div.search form input {
+  margin-top:0.2em;
+  margin-right:0.2em;
+  border:0 none;
+  width: 8em;
+  text-align:right;
+}
+
+#header .hnav {
+  color:#000000;
+  margin: 0;
+  padding: 0;
+  right:8.7em;
+  text-align: right;
+  position: absolute;
+  z-index: 16;
+  top: 0em;
+  line-height:1.6em;
+}
+
+#header .hnav a:link    { color:#ffffff; text-decoration:none; }
+#header .hnav a:visited { color:#ffffff; text-decoration:none; }
+#header .hnav a:active  { color:#000000; text-decoration:underline; }
+#header .hnav a:hover   { color:#000000; text-decoration:underline; }
+
+#header div.bread {
+  color:#000000;
+  top: 0em;
+  margin: 0;
+  padding: 0;
+  left:1em;
+  position: absolute;
+  z-index: 17;
+  line-height:1.6em;
+}
+#header div.bread a:link    { color:#ffffff; text-decoration:none; }
+#header div.bread a:visited { color:#ffffff; text-decoration:none; }
+#header div.bread a:active  { color:#000000; text-decoration:underline; }
+#header div.bread a:hover   { color:#000000; text-decoration:underline; }
+
+#menu {
+  position:absolute;
+  background-color: #DEE3DE;
+  margin:0;
+  padding:0;
+  z-index:10;
+  left:0;
+  top:0;
+  width:15em;
+  height:100%;
+  overflow:hidden;
+}
+
+#menu ul {
+  list-style: none;
+  margin:0;
+  padding:0;
+  padding-top:3.5em;
+  color:#182831;
+}
+
+#menu ul li ul {
+  padding:0;
+  padding-top:0.2em;
+}
+
+#menu li {
+  padding:0;
+  margin:0;
+  color:#313431;
+  padding:0.2em 1em;
+  border-bottom:1px solid #c6cbc6;
+}
+
+#menu li.spacer {
+  padding:0;
+  margin:0;
+  border:0 none;
+  line-height:0.6em;
+  font-size: 0.6em;
+  background-color: #c6cbc6;
+}
+
+#menu ul li ul { display:none; }
+#menu ul li.theActiveMenuPoint ul { display:block; }
+#menu ul li.theParentActiveMenuPoint ul { display:block; }
+
+#menu li:first-child { border-top:1px solid #c6cbc6; }
+#menu ul li ul li:last-child { border-bottom: 0 none; }
+
+#menu li.menu:hover   { color:#00659C; background-color:#efefef; }
+
+#menu li a                            { display:block; width:100%; }
+#menu li a:link                       { color:#313431; text-decoration:none; }
+#menu li a:visited                    { color:#313431; text-decoration:none; }
+#menu li a:hover                      { color:#00659C; text-decoration:none; }
+#menu li a:active                     { color:#00659C; text-decoration:none; }
+#menu li.theActiveMenuPoint a:link    { color:#00659C; text-decoration:none; }
+#menu li.theActiveMenuPoint a:visited { color:#00659C; text-decoration:none; }
+#menu li.theActiveMenuPoint a:hover   { color:#00659C; text-decoration:none; }
+#menu li.theActiveMenuPoint a:active  { color:#00659C; text-decoration:none; }
+#menu li.theActiveMenuPoint {
+  background-color: #ffffff;
+  font-weight:bold;
+}
+
+#footer-left {
+  clear:both;
+  padding:0;
+  margin:0;
+  margin-left:1em;
+  white-space: nowrap;
+  height:1.8em;
+  line-height:1.6em;
+  z-index: 10001;
+  border:0 none;
+  background-color: #838583;
+  position:absolute;
+  left:0;
+  bottom:0;
+}
+#footer-right {
+  clear:both;
+  padding:0;
+  margin:0;
+  background-color: #838583;
+  white-space: nowrap;
+  height:1.8em;
+  line-height:1.6em;
+  text-align:right;
+  width:100%;
+  z-index: 10000;
+  border:0 none;
+  position:absolute;
+  left:0;
+  bottom:0;
+}
+
+#footer-right div  { margin-right:0.2em; }
+#footer-right span { }
+
+#footer-right a:link    { color:#FFFFFF; text-decoration:none; }
+#footer-right a:visited { color:#FFFFFF; text-decoration:none; }
+#footer-right a:hover   { color:#000000; text-decoration:underline; }
+#footer-right a:active  { color:#000000; text-decoration:underline; }
+#footer-left a:link     { color:#FFFFFF; text-decoration:none; }
+#footer-left a:visited  { color:#FFFFFF; text-decoration:none; }
+#footer-left a:active   { color:#000000; text-decoration:underline; }
+#footer-left a:hover    { color:#000000; text-decoration:underline; }
+
+#content { padding:1em; }
+
+#contentcontainer {
+  padding:0;
+  margin:0;
+  position:absolute;
+  z-index:8;
+  top:1.8em;
+  bottom:1.85em;
+  left:15em;
+  right:0;
+  overflow:auto;
+}
+
+#debug                  { background-color: #DEE3DE; padding:0em 1em; margin:0; }
+#debug div.invisible    { display:none; }
+#debug div.visible      { display:inline; }
+#debug pre              {
+  white-space: pre-wrap;       /* css-3 */
+  white-space: -moz-pre-wrap !important;  /* Mozilla, since 1999 */
+  white-space: -pre-wrap;      /* Opera 4-6 */
+  white-space: -o-pre-wrap;    /* Opera 7 */
+  word-wrap: break-word;       /* Internet Explorer 5.5+ */
+  font-size:1.3em; margin:0; padding:0;
+}
+#debug table {
+  table-layout:fixed;
+  border-collapse:collapse;
+  border-spacing:0px;
+  border:0px none;
+  margin:0px;
+  padding:0px;
+}

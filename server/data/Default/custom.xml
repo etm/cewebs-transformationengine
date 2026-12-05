@@ -1,0 +1,15 @@
+<!--
+  style: plain, plain_ohne, fullplain, uni, uni.compact or uni_big
+  authentication has to be in the partnerkeys.xml of the AMan
+-->
+<custom style="plain">
+  <registries>
+    <registry id="aman" name="AMan" authentication="change-me" key="" location="">
+      <repository>http://127.0.0.1:9021/repository</repository>
+      <notification>http://127.0.0.1:9021/notification</notification>
+      <administration>http://127.0.0.1:9021/delivery</administration>
+      <report>http://127.0.0.1:9022/delivery</report>
+    </registry>
+  </registries>
+  <menupoints/>
+</custom>
