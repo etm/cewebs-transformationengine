@@ -1,6 +1,6 @@
 # CEWebS Transformation Engine
 
-Websites that are built from services (would you say agents nowadays? maybe. sad times): a static page that loads everything, and the engine that communicates with the
+Websites that are built from services (would you say agents nowadays? maybe. sad times): a static page that loads everything, and the engine that gathers content from, and coordinates the
 services. This is also the description of how all parts of CEWebS work together:
 
 | Gem                           | Port | What                                                              |
