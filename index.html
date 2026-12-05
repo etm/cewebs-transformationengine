@@ -7,7 +7,8 @@
   // requested before engine.js is loaded, which uses the answer. Has to be before the stylesheets
   var CEWebS_page = fetch('/CEWebSEngine/' + (location.pathname.split('/').slice(1, -1).join(':') || ':') + '/page?' + new URLSearchParams({ t: new URLSearchParams(location.search).get('t') || '' }));
 </script>
-<link rel="shortcut icon" href="static/styles/CEWebS.ico" type="image/x-icon"/>
+<link rel="icon" href="static/styles/CEWebS.svg" type="image/svg+xml"/>
+<link rel="icon" href="static/styles/CEWebS.ico" type="image/x-icon" sizes="16x16 32x32 48x48"/>
 <link rel="stylesheet" href="static/styles/content.css"/>
 <link rel="stylesheet" href="static/styles/print.css" media="print"/>
 <script src="static/js/engine.js" defer></script>
@@ -32,6 +33,6 @@
 </div>
 
 <div id="footer-right"><div id="access"></div></div>
-<div id="footer-left">^'d by <a href="https://github.com/etm/cewebs-transformationengine">CEWebS</a>; Backup provided by PRISM; <span id="contact"></span></div>
+<div id="footer-left">^'d by <a href="https://github.com/etm/cewebs-transformationengine" target="_blank" rel="noopener">CEWebS</a>; Backup provided by <a href="https://en.wikipedia.org/wiki/PRISM" target="_blank" rel="noopener">PRISM</a>; <span id="contact"></span></div>
 </body>
 </html>
