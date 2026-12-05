@@ -68,6 +68,7 @@
     <menupoints_desc>Diese sind unabh&#xE4;ngig von den Services. Sie k&#xF6;nnen diese l&#xF6;schen, ohne Konsequenzen für die Services. Mehrere Men&#xFC;punkte k&#xF6;nnen auf ein Service verweisen (z.B. k&#xF6;nnen mehrere Men&#xFC;punkte auf mehrere Seiten in einem Wiki zeigen).</menupoints_desc>
     <menupoints_new>Men&#xFC;punkt erstellen</menupoints_new>
     <menupoints_del_it>Men&#xFC;punkt l&#xF6;schen?</menupoints_del_it>
+    <menupoints_edit>Men&#xFC;punkt bearbeiten</menupoints_edit>
     <menupoints_order>Reihenfolge durch ziehen ver&#xE4;ndern</menupoints_order>
     <menupoints_indent>Einr&#xFC;ckung ver&#xE4;ndern</menupoints_indent>
     <menupoints_save_order>Reihenfolge speichern</menupoints_save_order>

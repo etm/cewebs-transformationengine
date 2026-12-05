@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>CEWebS</title>
 <script>
   // requested before engine.js is loaded, which uses the answer. Has to be before the stylesheets
@@ -26,7 +27,12 @@
   <div class="search"></div>
 </div>
 
-<div id="menu"><ul id="points"></ul></div>
+<!-- on small screens the menu is opened by the burger, without JavaScript: the checkbox has to come right before the menu -->
+<input type="checkbox" id="menutoggle" autocomplete="off"/>
+<label for="menutoggle" id="burger" title="Menu" aria-label="Menu"></label>
+<!-- covers everything around the open menu, tapping it closes the menu -->
+<label for="menutoggle" id="menuclose"></label>
+<div id="menu"><ul id="navmenu"></ul><ul id="points"></ul></div>
 
 <div id="contentcontainer">
 <div id="content"></div>

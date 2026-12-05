@@ -1,5 +1,11 @@
 /* Please see the LICENSE.GPL file for copyright and distribution information */
 
+/* the burger menu of small screens, only styles that support it show it */
+#menutoggle, #burger, #menuclose, #navmenu { display:none; }
+
+/* videos are never wider than the content, the aspect ratio comes from their width and height */
+#content video { max-width:100%; height:auto; aspect-ratio: auto 16 / 9; }
+
 #content > *:first-child { margin-top:0px; }
 #content .column > *:first-child { margin-top: 0; }
 #content .column { float: left; margin: 0 0.5em; }
@@ -637,6 +643,8 @@
 #content form.float-off                   { clear:both; }
 
 #content input                            { vertical-align: middle; }
+/* browsers give them only a top margin, which pushes them below the text (in table cells their bottom margin is removed) */
+#content input:is([type=radio], [type=checkbox]) { margin-top: 0; margin-bottom: 0; }
 #content input.size-max                   { width: 100%; }
 #content input.size-xxl                   { width: 30rem; }
 #content input.size-xl                    { width: 20rem; }

@@ -3,6 +3,7 @@
 // index.html?m=ADMIN                                     services, menu points, and links to the configuration
 // index.html?m=ADMIN_SERVICES                            subscribe to a service
 // index.html?m=ADMIN_MENUPOINTS                          add a menu point
+// index.html?m=ADMIN_MENUPOINTS_EDIT&point={name}        change the labels and the target of a menu point
 // index.html?m=ADMIN_CEWEBS_LINK_INFO&service={service}  links to a service
 var CEWebS_Administration = (function() {
   var XMLNS = 'http://www.w3.org/XML/1998/namespace';
@@ -81,7 +82,7 @@ var CEWebS_Administration = (function() {
     var body = el('tbody', { id: 'menupoint_list' }, [
       el('tr', {}, [
         el('td', {}, '•'),
-        el('td', { colspan: 7 }, el('a', { href: '?m=ADMIN_MENUPOINTS' }, [icon(c, 'document-new', ''), ' ' + c.text('menupoints_new')]))
+        el('td', { colspan: 8 }, el('a', { href: '?m=ADMIN_MENUPOINTS' }, [icon(c, 'document-new', ''), ' ' + c.text('menupoints_new')]))
       ])
     ].concat(points.map(function(p, i) {
       return el('tr', { id: 'point_' + i, class: 'sort' }, [
@@ -91,9 +92,11 @@ var CEWebS_Administration = (function() {
           class: 'small click' + (p.parentNode == menu ? ' disabled' : ''),
           onclick: function(event) { event.target.classList.toggle('disabled'); changed(); }
         })),
-        el('td', { class: 'margin-right-big' }, action(c, icon(c, 'edit-delete', c.text('menupoints_del_it')), function() {
+        el('td', { class: 'margin-right-small' }, action(c, icon(c, 'edit-delete', c.text('menupoints_del_it')), function() {
           if (confirm(c.text('menupoints_del_it'))) { p.remove(); save(c, menu); }
         })),
+        el('td', { class: 'margin-right-big' }, el('a', { href: '?m=ADMIN_MENUPOINTS_EDIT&point=' + encodeURIComponent(p.getAttribute('name')) },
+          icon(c, 'accessories-text-editor', c.text('menupoints_edit')))),
         el('td', {}, '['),
         el('td', { class: 'size-m' }, el('em', {}, p.getAttribute('name'))),
         el('td', { class: 'margin-right-big' }, ']'),
@@ -199,40 +202,77 @@ var CEWebS_Administration = (function() {
     collect();
   }
 
-  /* ---- add a menu point ---- */
+  /* ---- labels of a menu point ---- */
 
-  async function add(c) {
+  // language - text pairs, prefilled from existing [[language, text], ...]. The first one can not be removed.
+  function labels(c, existing) {
     var el = c.el;
-    var services = subscribed(c, await c.request('GET', 'services'));
-    var menu = await c.request('GET', 'menu');
-
-    var labels = el('div');
-    function label(removable) {
-      var row = el('div', {}, [
-        el('button', { type: 'button', class: removable ? null : 'hidden', title: c.text('menupoints_add_ltexts_remove'), onclick: function() { row.remove(); } },
+    var rows = el('div');
+    function row(language, text, removable) {
+      var r = el('div', {}, [
+        el('button', { type: 'button', class: removable ? null : 'hidden', title: c.text('menupoints_add_ltexts_remove'), onclick: function() { r.remove(); } },
           icon(c, 'list-remove', c.text('menupoints_add_ltexts_remove'))), ' ',
-        el('input', { type: 'text', name: 'language', value: 'de', maxlength: 5, size: 5 }), ' - ',
-        el('input', { type: 'text', name: 'text' })
+        el('input', { type: 'text', name: 'language', value: language, maxlength: 5, size: 5 }), ' - ',
+        el('input', { type: 'text', name: 'text', value: text })
       ]);
-      labels.append(row);
-      return row;
+      rows.append(r);
+      return r;
     }
+    var first = (existing.length > 0 ? existing : [['de', '']]).map(function(e, i) { return row(e[0], e[1], i > 0); })[0];
+    return {
+      first: first.querySelector('[name=text]'),
+      nodes: [
+        el('h2', { html: c.string('menupoints_add_ltexts') }),
+        el('p', { html: c.string('menupoints_add_ltexts_desc') }),
+        rows,
+        el('div', { class: 'margin-bottom-big margin-top-small' }, el('button', { type: 'button', title: c.text('menupoints_add_ltexts_add'), onclick: function() { row('de', '', true); } },
+          icon(c, 'list-add', c.text('menupoints_add_ltexts_add'))))
+      ],
+      // the pairs of a submitted form, null (after telling why) if they are not valid
+      read: function(data) {
+        var languages = data.getAll('language'), texts = data.getAll('text');
+        if (!languages.every(function(l) { return /^[a-z][a-z](-[A-Z][A-Z])?$/.test(l); })) { alert(c.text('menupoints_add_error_language')); return null; }
+        if (!texts.every(function(t) { return t.trim(); })) { alert(c.text('menupoints_add_error_text')); return null; }
+        return texts.map(function(t, i) { return [languages[i], t]; });
+      }
+    };
+  }
 
-    // the name is derived from the first label until it is changed
-    var named = false;
-    var name = el('input', { type: 'text', name: 'name', maxlength: 15, size: 20, onchange: function() { named = true; } });
-    label(false).querySelector('[name=text]').addEventListener('input', function(event) {
-      if (!named) name.value = event.target.value.replace(/[^a-zA-Z0-9]/g, '').toLowerCase().substring(0, 15);
+  // replaces the text elements of a point, they have to come before command
+  function relabel(point, pairs) {
+    var doc = point.ownerDocument;
+    Array.from(point.children).filter(function(n) { return n.localName == 'text'; }).forEach(function(n) { n.remove(); });
+    var before = Array.from(point.children).find(function(n) { return n.localName == 'command'; }) || null;
+    pairs.forEach(function(p) {
+      var node = doc.createElement('text');
+      node.setAttributeNS(XMLNS, 'xml:lang', p[0]);
+      node.textContent = p[1];
+      point.insertBefore(node, before);
     });
+  }
 
+  /* ---- target of a menu point ---- */
+
+  // service and entry point, preselected from an existing point (null for a new one)
+  function target(c, services, point) {
+    var el = c.el;
+    var current = point ? { type: point.getAttribute('service'), command: c.value(point, 'command'), parameters: c.value(point, 'parameters') } : null;
     var entry = el('span');
     async function update() {
-      if (select.value == 'hyperlink') return entry.replaceChildren(el('input', { type: 'text', name: 'entry_point', value: 'https://', size: 30 }));
+      var same = current && select.value == current.type;
+      if (select.value == 'hyperlink') return entry.replaceChildren(el('input', { type: 'text', name: 'entry_point', value: same ? current.command : 'https://', size: 30 }));
       if (!select.value.startsWith('service')) return entry.replaceChildren();
       var selected = select.value;
       entry.replaceChildren(c.text('menupoints_add_entry_point_wait'));
       try {
         var points = await entrypoints(c, selected);
+        if (same) {
+          // the current entry point stays selectable, also when the service does not offer it anymore
+          var value = current.command + '?' + current.parameters;
+          var option = Array.from(points.options).find(function(o) { return o.value == value; });
+          if (!option) points.append(option = el('option', { value: value }, value));
+          option.selected = true;
+        }
         if (select.value == selected) entry.replaceChildren(points);
       } catch (e) {
         if (select.value == selected) entry.replaceChildren(c.text('error'));
@@ -245,62 +285,129 @@ var CEWebS_Administration = (function() {
       el('option', { value: 'spacer' }, c.text('spacer')),
       el('option', { value: 'plain' }, 'Text')
     ]));
+    if (current) {
+      // a service that is not subscribed anymore stays selectable
+      if (!Array.from(select.options).some(function(o) { return o.value == current.type; })) select.append(el('option', { value: current.type }, current.type));
+      select.value = current.type;
+    }
+    return {
+      nodes: [
+        el('h2', { html: c.string('menupoints_add_service') }),
+        el('p', { html: c.string('menupoints_add_service_desc') }),
+        select, ' ', entry
+      ],
+      update: update,
+      // type, command and parameters of a submitted form, null (after telling why) if they are not valid
+      read: function(data) {
+        var type = data.get('service'), entered = data.get('entry_point');
+        if (type == 'hyperlink' && !/^(https?:\/\/.|mailto:.)/.test(entered)) { alert(c.text('hyperlink') + ': https://'); return null; }
+        if (type.startsWith('service') && !entered) { alert(c.text('menupoints_add_entry_point_wait')); return null; }
+        return {
+          type: type,
+          command: type == 'hyperlink' ? entered : type.startsWith('service') ? entered.split('?')[0] : '',
+          parameters: type.startsWith('service') ? entered.split('?').slice(1).join('?') : ''
+        };
+      }
+    };
+  }
+
+  // sets service, command and parameters of a point, they come after the text elements and before sub points
+  function retarget(point, goal) {
+    var doc = point.ownerDocument;
+    var children = Array.from(point.children);
+    var command = children.find(function(n) { return n.localName == 'command'; });
+    var parameters = children.find(function(n) { return n.localName == 'parameters'; });
+    var before = children.find(function(n) { return n.localName == 'point'; }) || null;
+    if (!command) point.insertBefore(command = doc.createElement('command'), before);
+    if (!parameters) point.insertBefore(parameters = doc.createElement('parameters'), before);
+    point.setAttribute('service', goal.type);
+    command.textContent = goal.command;
+    parameters.textContent = goal.parameters;
+  }
+
+  /* ---- add a menu point ---- */
+
+  async function add(c) {
+    var el = c.el;
+    var services = subscribed(c, await c.request('GET', 'services'));
+    var menu = await c.request('GET', 'menu');
+    var texts = labels(c, []);
+
+    // the name is derived from the first label until it is changed
+    var named = false;
+    var name = el('input', { type: 'text', name: 'name', maxlength: 15, size: 20, onchange: function() { named = true; } });
+    texts.first.addEventListener('input', function(event) {
+      if (!named) name.value = event.target.value.replace(/[^a-zA-Z0-9]/g, '').toLowerCase().substring(0, 15);
+    });
+    var where = target(c, services, null);
 
     function submit(event) {
       event.preventDefault();
       var data = new FormData(event.target);
-      var type = data.get('service'), entered = data.get('entry_point');
-      var languages = data.getAll('language'), texts = data.getAll('text');
       if (!/^[a-z0-9]+$/.test(data.get('name'))) return alert(c.text('menupoints_add_error_name'));
-      if (!languages.every(function(l) { return /^[a-z][a-z](-[A-Z][A-Z])?$/.test(l); })) return alert(c.text('menupoints_add_error_language'));
-      if (!texts.every(function(t) { return t.trim(); })) return alert(c.text('menupoints_add_error_text'));
-      if (type == 'hyperlink' && !/^(https?:\/\/.|mailto:.)/.test(entered)) return alert(c.text('hyperlink') + ': https://');
-      if (type.startsWith('service') && !entered) return alert(c.text('menupoints_add_entry_point_wait'));
+      var pairs = texts.read(data);
+      if (!pairs) return;
+      var goal = where.read(data);
+      if (!goal) return;
 
       var unique = data.get('name');
       for (var i = 1; menu.querySelector('point[name="' + unique + '"]'); i++) unique = data.get('name') + i;
-      var doc = menu.ownerDocument;
-      var point = doc.createElement('point');
+      var point = menu.ownerDocument.createElement('point');
       point.setAttribute('name', unique);
-      point.setAttribute('service', type);
-      texts.forEach(function(t, i) {
-        var node = doc.createElement('text');
-        node.setAttributeNS(XMLNS, 'xml:lang', languages[i]);
-        node.textContent = t;
-        point.append(node);
-      });
-      var command = doc.createElement('command');
-      var parameters = doc.createElement('parameters');
-      if (type == 'hyperlink') {
-        command.textContent = entered;
-      } else if (type.startsWith('service')) {
-        command.textContent = entered.split('?')[0];
-        parameters.textContent = entered.split('?').slice(1).join('?');
-      }
-      point.append(command, parameters);
+      relabel(point, pairs);
+      retarget(point, goal);
       menu.append(point);
       save(c, menu);
     }
 
     c.show([
       el('p', { html: c.string('menupoints_add_desc') }),
-      el('form', { onsubmit: submit }, [
-        el('h2', { html: c.string('menupoints_add_ltexts') }),
-        el('p', { html: c.string('menupoints_add_ltexts_desc') }),
-        labels,
-        el('div', { class: 'margin-bottom-big margin-top-small' }, el('button', { type: 'button', title: c.text('menupoints_add_ltexts_add'), onclick: function() { label(true); } },
-          icon(c, 'list-add', c.text('menupoints_add_ltexts_add')))),
+      el('form', { onsubmit: submit }, texts.nodes.concat([
         el('h2', { html: c.string('menupoints_add_name') }),
         el('p', { html: c.string('menupoints_add_name_desc') }),
-        name,
-        el('h2', { html: c.string('menupoints_add_service') }),
-        el('p', { html: c.string('menupoints_add_service_desc') }),
-        select, ' ', entry,
+        name
+      ], where.nodes, [
         el('p', {}, el('input', { type: 'submit', value: c.text('menupoints_save') }))
-      ])
+      ]))
     ], c.string('menupoints_add'));
-    update();
+    where.update();
   }
 
-  return { ADMIN: overview, ADMIN_SERVICES: subscribe, ADMIN_MENUPOINTS: add, ADMIN_CEWEBS_LINK_INFO: links };
+  /* ---- edit a menu point ---- */
+
+  // labels, service and entry point can change. The short name stays, as CEWebS://name/... links and ?t=name addresses use it
+  async function edit(c) {
+    var el = c.el;
+    var services = subscribed(c, await c.request('GET', 'services'));
+    var menu = await c.request('GET', 'menu');
+    var name = new URLSearchParams(location.search).get('point');
+    var point = Array.from(menu.querySelectorAll('point')).find(function(p) { return p.getAttribute('name') == name; });
+    if (!point) return c.show([el('p', { class: 'urgent' }, c.text('error'))], c.string('menupoints_edit'));
+    var texts = labels(c, c.all(point, 'text').map(function(t) { return [t.getAttribute('xml:lang'), t.textContent]; }));
+    var where = target(c, services, point);
+
+    function submit(event) {
+      event.preventDefault();
+      var data = new FormData(event.target);
+      var pairs = texts.read(data);
+      if (!pairs) return;
+      var goal = where.read(data);
+      if (!goal) return;
+      relabel(point, pairs);
+      retarget(point, goal);
+      save(c, menu);
+    }
+
+    c.show([
+      el('form', { onsubmit: submit }, texts.nodes.concat([
+        el('h2', { html: c.string('menupoints_add_name') }),
+        el('p', {}, el('em', {}, name))
+      ], where.nodes, [
+        el('p', {}, el('input', { type: 'submit', value: c.text('menupoints_save') }))
+      ]))
+    ], c.string('menupoints_edit'));
+    where.update();
+  }
+
+  return { ADMIN: overview, ADMIN_SERVICES: subscribe, ADMIN_MENUPOINTS: add, ADMIN_MENUPOINTS_EDIT: edit, ADMIN_CEWEBS_LINK_INFO: links };
 })();

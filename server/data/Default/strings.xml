@@ -1,5 +1,109 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <strings>
+  <strings xml:lang="en">
+    <description>DC</description>
+    <title1>Development Client</title1>
+    <title2>One that reckoneth accounts all the day passeth not a single happy moment.</title2>
+    <logout>logout</logout>
+    <name>DC</name>
+    <contact>&#xA9; %Y Juergen Mangler</contact>
+    <info>To use this page, you have to identify yourself! &amp;lt;i&amp;gt;Important: cookies have to be enabled.&amp;lt;/i&amp;gt;
+  &amp;lt;ul&amp;gt;
+  &amp;lt;li&amp;gt;If you have problems logging in, please contact the administrator.&amp;lt;/li&amp;gt;
+  &amp;lt;/ul&amp;gt;</info>
+    <username>Username</username>
+    <password>Password</password>
+    <login>login</login>
+    <administration>admin</administration>
+    <administration_config>configure</administration_config>
+    <change>password</change>
+    <identify>Identify</identify>
+    <public>Stay logged in until the browser window is closed (e.g., in a lecture hall).</public>
+    <home>Stay logged in permanently (e.g., at home or at your own workplace).</home>
+    <failed>Login failed! Please check your username and password.</failed>
+    <blocked>Too many attempts! Please try again in 15 minutes.</blocked>
+    <sender>cewebs@localhost</sender>
+    <send>Send me a link!</send>
+    <sendinfo>Please enter your login name.</sendinfo>
+    <sendnotfound>This user was not found. Please check whether the username was spelled correctly.</sendnotfound>
+    <sendthanks>The email with the link for a new password should arrive shortly.</sendthanks>
+    <sendnothanks>The password can &lt;strong&gt;NOT&lt;/strong&gt; be sent to you.</sendnothanks>
+    <sendsubject>Password</sendsubject>
+    <sendmessage>%s,
+
+  with this link you can set a new password within one hour:
+
+  %s</sendmessage>
+    <sendinvalid>This link is no longer valid.</sendinvalid>
+    <passchangeinfo>Please fill in the fields below to change your password.</passchangeinfo>
+    <oldpassword>Old password</oldpassword>
+    <newpassword>New password</newpassword>
+    <repeatpassword>Repeat password</repeatpassword>
+    <fieldsemptyerror>Did you leave a field empty?</fieldsemptyerror>
+    <notthesamepasserror>You mistyped the new password!</notthesamepasserror>
+    <passchangethanks>Your new password has been set!</passchangethanks>
+    <passchangeerror>You mistyped the old password!</passchangeerror>
+    <youarehere>You are here:</youarehere>
+    <report>reports</report>
+    <reports>Reports</reports>
+    <reports_desc>Select one of the subscribed services to get to the reports available for this service.</reports_desc>
+    <reportsfor>Reports for</reportsfor>
+    <search>Search term</search>
+    <searchresults>Search results for %s</searchresults>
+    <nosearchresults>No results were found for this search term.</nosearchresults>
+    <searchscore>(Score %6.4f)</searchscore>
+    <config>General</config>
+    <config_desc>Here you find the settings that all services share, among them those that concern the interface (engine).</config_desc>
+    <services>Services</services>
+    <services_desc>Services are general units of functionality, such as the possibility to use a wiki or a forum.
+
+  &lt;strong&gt;Note&lt;/strong&gt; that two different menu items can also point to the same service. Different menu items can, e.g., point to two different pages in a wiki, or to two different threads in a forum.</services_desc>
+    <services_new>Subscribe to a service</services_new>
+    <services_available>The following services are available in the repositories you have included:</services_available>
+    <services_del>Remove service (all of its data will be deleted)</services_del>
+    <services_rename>Rename service</services_rename>
+    <services_lock>Lock/unlock the service for use</services_lock>
+    <services_del_it>If you really want to delete this service and all of its data, please enter "Yes, I do!".</services_del_it>
+    <services_del_yes>Yes, I do!</services_del_yes>
+    <menupoints>Menu items</menupoints>
+    <menupoints_desc>These are independent of the services. You can delete them without consequences for the services. Several menu items can point to one service (e.g., several menu items can point to several pages in a wiki).</menupoints_desc>
+    <menupoints_new>Create menu item</menupoints_new>
+    <menupoints_del_it>Delete menu item?</menupoints_del_it>
+    <menupoints_edit>Edit menu item</menupoints_edit>
+    <menupoints_order>Change the order by dragging</menupoints_order>
+    <menupoints_indent>Change the indentation</menupoints_indent>
+    <menupoints_save_order>Save order</menupoints_save_order>
+    <menupoints_add>Menu item</menupoints_add>
+    <menupoints_add_desc>The &lt;strong&gt;label&lt;/strong&gt; of a menu item can be given in several languages. In addition you need a &lt;strong&gt;unique short name&lt;/strong&gt;, which you can use in &lt;em&gt;CEWebS://shortname/document/command&lt;/em&gt; links, and an &lt;strong&gt;entry point&lt;/strong&gt;.</menupoints_add_desc>
+    <menupoints_add_name>Short name</menupoints_add_name>
+    <menupoints_add_name_desc>A short name may only consist of lowercase letters and digits, and must not contain special characters, diacritics or spaces.</menupoints_add_name_desc>
+    <menupoints_add_ltexts>Labels (pairs of: language - label)</menupoints_add_ltexts>
+    <menupoints_add_ltexts_desc>Valid languages are, e.g., &lt;em&gt;en&lt;/em&gt;, &lt;em&gt;en-US&lt;/em&gt;, &lt;em&gt;de&lt;/em&gt;, &lt;em&gt;de-AT&lt;/em&gt; or &lt;em&gt;fr&lt;/em&gt;
+  (more information under &lt;a href='http://www.w3.org/International/articles/bcp47/'&gt;Understanding the New Language Tags&lt;/a&gt;).
+  If the browser is set to another language, the first entry is always used.</menupoints_add_ltexts_desc>
+    <menupoints_add_ltexts_add>Add label</menupoints_add_ltexts_add>
+    <menupoints_add_ltexts_remove>Remove label</menupoints_add_ltexts_remove>
+    <menupoints_add_service>Service</menupoints_add_service>
+    <menupoints_add_service_desc>Select a service and an entry point. An entry point is a particular page within a service: in a wiki, a menu item can point to a particular page instead of the default main page. In a forum, a menu item can point to a particular topic instead of the list of topics.</menupoints_add_service_desc>
+    <menupoints_save>Save menu item</menupoints_save>
+    <menupoints_add_entry_point_wait>Please wait until the menu items have been loaded.</menupoints_add_entry_point_wait>
+    <menupoints_add_error_name>Short name only lowercase letters and digits (a-z,0-9)!</menupoints_add_error_name>
+    <menupoints_add_error_text>Do not forget the label!</menupoints_add_error_text>
+    <menupoints_add_error_language>Language not correct! Please check (e.g., en-US).</menupoints_add_error_language>
+    <cewebs_link_reveal>show</cewebs_link_reveal>
+    <cewebs_link_info>Query CEWebS link</cewebs_link_info>
+    <cewebs_link_info_desc>CEWebS links for individual services can be queried here. CEWebS links are not only the basis for possible menu items, but can also be used in the wiki to link to particular functionality in other services.</cewebs_link_info_desc>
+    <engine>Website (strings &amp; languages)</engine>
+    <engine_desc>Configure header, contact, login text, ...</engine_desc>
+    <registration_success>The engine was connected to the repository "%s".</registration_success>
+    <registration_error>The engine could not be connected to the repository "%s".</registration_error>
+    <repository_down>The repository is currently not running, or the key of the repository is no longer valid.</repository_down>
+    <comment>Please give a short description of what you use this service for, e.g., "Discussion forum" or "Wiki for lecturers".</comment>
+    <comment_error>The description of the service is mandatory.</comment_error>
+    <error>This service is currently not available.</error>
+    <hyperlink>Link to external page</hyperlink>
+    <spacer>Separator</spacer>
+  </strings>
   <strings xml:lang="de">
     <description>DC</description>
     <title1>Development Client</title1>
@@ -69,6 +173,7 @@
     <menupoints_desc>Diese sind unabh&#xE4;ngig von den Services. Sie k&#xF6;nnen diese l&#xF6;schen, ohne Konsequenzen für die Services. Mehrere Men&#xFC;punkte k&#xF6;nnen auf ein Service verweisen (z.B. k&#xF6;nnen mehrere Men&#xFC;punkte auf mehrere Seiten in einem Wiki zeigen).</menupoints_desc>
     <menupoints_new>Men&#xFC;punkt erstellen</menupoints_new>
     <menupoints_del_it>Men&#xFC;punkt l&#xF6;schen?</menupoints_del_it>
+    <menupoints_edit>Men&#xFC;punkt bearbeiten</menupoints_edit>
     <menupoints_order>Reihenfolge durch ziehen ver&#xE4;ndern</menupoints_order>
     <menupoints_indent>Einr&#xFC;ckung ver&#xE4;ndern</menupoints_indent>
     <menupoints_save_order>Reihenfolge speichern</menupoints_save_order>

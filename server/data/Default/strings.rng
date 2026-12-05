@@ -461,6 +461,16 @@
         </cewebs:ui>
         <data type="string"/>
       </element>
+      <optional>
+        <element name="menupoints_edit">
+          <cewebs:ui xml:lang="de">
+            <cewebs:label>Icon und Titel Men&#xFC;punkt bearbeiten</cewebs:label>
+          </cewebs:ui>
+          <data type="string">
+            <param name="maxLength">100</param>
+          </data>
+        </element>
+      </optional>
       <element name="menupoints_order">
         <cewebs:ui xml:lang="de">
           <cewebs:label>Icon Reihenfolge</cewebs:label>

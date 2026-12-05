@@ -225,6 +225,74 @@ a:active  { color:#000000; text-decoration:underline; }
   overflow:auto;
 }
 
+/* small screens: the menu is a burger at the top left, it opens above the content (#menutoggle, pure CSS) */
+@media (max-width: 50em) {
+  #burger {
+    display:block;
+    position:absolute;
+    /* burger, menu and the area that closes it are above everything, the footers included */
+    z-index:10004;
+    top:0;
+    left:0;
+    width:2.4em;
+    height:1.8em;
+    cursor:pointer;
+    /* three bars, from the top of the capitals to the baseline of the text next to it */
+    background: linear-gradient(#ffffff 0 0) center 0.5em  / 1.1em 2px no-repeat,
+                linear-gradient(#ffffff 0 0) center 0.8em  / 1.1em 2px no-repeat,
+                linear-gradient(#ffffff 0 0) center 1.1em  / 1.1em 2px no-repeat;
+  }
+  #menutoggle:checked + #burger { background-color:#636563; }
+  #menutoggle:focus-visible + #burger { outline:2px solid #ffffff; outline-offset:-2px; }
+
+  #menu {
+    display:none;
+    top:1.8em;
+    bottom:1.8em;
+    height:auto;
+    /* wide enough for the links on top */
+    width:max-content;
+    min-width:15em;
+    max-width:85%;
+    overflow-y:auto;
+    z-index:10003;
+    box-shadow: 0.2em 0 0.6em rgba(0,0,0,0.3);
+  }
+  #menutoggle:checked ~ #menu { display:block; }
+  /* everything around the open menu closes it */
+  #menutoggle:checked ~ #menuclose { display:block; position:fixed; inset:0; z-index:10002; background-color:rgba(0,0,0,0.15); }
+  #menu ul { padding-top:0.5em; }
+  /* the links of hnav, as a block on top of the menu */
+  #menu #navmenu { display:block; padding:0.6em 1em; border-bottom:0.4em solid #c6cbc6; }
+  #menu #navmenu li { display:inline; padding:0; border:0 none; white-space:nowrap; }
+  #menu #navmenu li a { display:inline; width:auto; }
+  #menu #navmenu li::before { content:'['; }
+  #menu #navmenu li::after { content:'] '; }
+  #menu #navmenu li.nav-change { display:none; }
+  #header .hnav { display:none; }
+
+  #header div.bread { left:2.6em; }
+  #header div.bread #youarehere { display:none; }
+  #header div.search form { display:none; }
+
+  #contentcontainer { left:0; }
+  #footer-left { display:none; }
+  /* the time it took */
+  #speed { display:none; }
+
+  /* the content follows the width */
+  #content { padding:0.7em; }
+  #content img { max-width:100%; height:auto; }
+  /* pictures of pages (not icons) are 75% of their size, and smaller if that is still too wide */
+  #content img[src*="aresource"] { zoom:0.75; }
+  #content .columns > div:first-child { flex-direction:column; }
+  #content .column { margin:0; }
+  #content .column ~ .column { margin-top:1em; }
+  /* text fields of forms (e.g. login) fill their column instead of their size */
+  #content form table:has(input[type=text], input[type=password]) { width:100%; }
+  #content form td > input:is([type=text], [type=password]) { width:100%; box-sizing:border-box; }
+}
+
 #debug                  { background-color: #DEE3DE; padding:0em 1em; margin:0; }
 #debug div.invisible    { display:none; }
 #debug div.visible      { display:inline; }

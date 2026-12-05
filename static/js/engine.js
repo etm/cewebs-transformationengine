@@ -12,7 +12,8 @@ var CEWebS = (function() {
   var times, began = 0;
   var loaded = {};
   var bundles = {
-    jquery: ['jquery.min', 'jquery-ui.min', 'base64', 'printf'].map(function(f) { return 'jquery/' + f + '.js'; })
+    jquery: ['jquery.min', 'jquery-ui.min', 'base64', 'printf'].map(function(f) { return 'jquery/' + f + '.js'; }),
+    temml: ['temml/temml.min.js']
   };
 
   // element, attributes starting with on are event handlers, html is markup
@@ -78,14 +79,16 @@ var CEWebS = (function() {
     var nav = [];
     if (user) {
       var role = value(user, 'role');
-      if (role == 'true' || role == 'limited') nav.push(peg('?m=REPORT', string('report')));
-      if (role == 'true') nav.push(peg('?m=ADMIN', string('administration')));
-      nav.push(peg('?m=CHANGE', string('change')));
-      nav.push(['[', el('a', { href: '#', title: value(user, 'name'), html: string('logout'), onclick: logout }), ']']);
+      if (role == 'true' || role == 'limited') nav.push(['report', { href: '?m=REPORT', html: string('report') }]);
+      if (role == 'true') nav.push(['admin', { href: '?m=ADMIN', html: string('administration') }]);
+      nav.push(['change', { href: '?m=CHANGE', html: string('change') }]);
+      nav.push(['logout', { href: '#', title: value(user, 'name'), html: string('logout'), onclick: logout }]);
     } else {
-      nav.push(peg('?m=LOGIN', string('login')));
+      nav.push(['login', { href: '?m=LOGIN', html: string('login') }]);
     }
-    id('hnav').append.apply(id('hnav'), nav.flat());
+    id('hnav').append.apply(id('hnav'), nav.flatMap(function(n, i) { return ['[', el('a', n[1]), i < nav.length - 1 ? '] ' : ']']; }));
+    // the same links on top of the menu, which styles show instead of hnav on small screens
+    id('navmenu').append.apply(id('navmenu'), nav.map(function(n) { return el('li', { class: 'menu nav-' + n[0] }, el('a', n[1])); }));
     document.querySelector('#header .search').replaceChildren(el('form', { action: 'index.html' }, [
       el('input', { type: 'hidden', name: 'm', value: 'SEARCH' }),
       el('input', { type: 'text', name: 'search', placeholder: text('search'), value: new URLSearchParams(location.search).get('search') })
@@ -155,9 +158,29 @@ var CEWebS = (function() {
         document.head.append(el('link', { rel: 'stylesheet', href: 'static/styles/jquery-ui/jquery-ui.css' }));
         document.head.append(el('link', { rel: 'stylesheet', href: 'static/styles/jquery-ui/custom.css' }));
       }
+      if (name == 'temml') document.head.append(el('link', { rel: 'stylesheet', href: 'static/styles/temml/Temml-Local.css' }));
       loaded[name] = Promise.all(bundles[name].map(function(f) { return load('static/js/' + f); }));
     }
     return loaded[name];
+  }
+
+  // formulas are TeX with delimiters, $...$ inline and \[...\] as block. They become MathML,
+  // Temml is only loaded for pages that contain one. Errors in a formula are shown in its place.
+  // Browsers without MathML, and formulas Temml can not handle, keep the TeX.
+  async function formulas(node) {
+    var spans = node.querySelectorAll('span.formula');
+    if (spans.length == 0 || typeof MathMLElement == 'undefined') return;
+    await bundle('temml');
+    spans.forEach(function(s) {
+      var tex = s.textContent;
+      var block = tex.startsWith('\\[');
+      try {
+        temml.render(block ? tex.slice(2, -2) : tex.slice(1, -1), s, { displayMode: block });
+        s.classList.remove('monospace');
+      } catch (e) {
+        s.textContent = tex;
+      }
+    });
   }
 
   // the time the engine needed, details are in the tooltip
@@ -195,6 +218,8 @@ var CEWebS = (function() {
       script.textContent = old.textContent;
       old.replaceWith(script);
     });
+    // before scrolling to an anchor, as formulas change the height of the page
+    await formulas(id('content'));
     id('contentcontainer').scrollTop = 0;
     if (location.hash) {
       var anchor = id(decodeURIComponent(location.hash.substring(1)));
