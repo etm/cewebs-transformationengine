@@ -75,6 +75,16 @@
           <param name="maxLength">120</param>
         </data>
       </element>
+      <optional>
+        <element name="favicon">
+          <cewebs:ui xml:lang="de">
+            <cewebs:label>Favicon (Adresse eines Bildes, z.B. static/styles/CEWebS.svg oder https://...; ohne Eintrag das CEWebS-Icon)</cewebs:label>
+          </cewebs:ui>
+          <data type="string">
+            <param name="maxLength">250</param>
+          </data>
+        </element>
+      </optional>
       <element name="info">
         <cewebs:ui xml:lang="de">
           <cewebs:label>Beschreibung des Login</cewebs:label>

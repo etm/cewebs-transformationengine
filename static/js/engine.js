@@ -66,6 +66,12 @@ var CEWebS = (function() {
     });
     document.body.hidden = false;
     document.title = text('name');
+    // a favicon in the strings replaces the CEWebS icons of index.html
+    var favicon = text('favicon').trim();
+    if (favicon) {
+      document.querySelectorAll('link[rel="icon"]').forEach(function(l) { l.remove(); });
+      document.head.append(el('link', { rel: 'icon', href: favicon }));
+    }
     // %Y is the current year
     ['title1', 'title2', 'youarehere', 'contact'].forEach(function(n) { id(n).innerHTML = string(n).replace('%Y', new Date().getFullYear()); });
     var user = page.querySelector(':scope > user');
