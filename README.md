@@ -1,6 +1,6 @@
 # CEWebS Transformation Engine
 
-Websites that consist of services: a static page that loads everything with Ajax, and the engine that asks the
+Websites that are built from services (would you say agents nowadays? maybe. sad times): a static page that loads everything, and the engine that communicates with the
 services. This is also the description of how all parts of CEWebS work together:
 
 | Gem                           | Port | What                                                              |
@@ -10,7 +10,6 @@ services. This is also the description of how all parts of CEWebS work together:
 | `cewebs-rman`                 | 9022 | reports of services, uses the data of the AMan                    |
 | `cewebs-didaktiki`            | 9023 | wiki                                                              |
 | `cewebs-servicesbase`         |      | contracts (riddl) and code that is used by all services           |
-| `redel`                       |      | basic parser and HTML                                             |
 
 ## Installation
 
