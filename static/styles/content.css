@@ -3,6 +3,8 @@
 #content > *:first-child { margin-top:0px; }
 #content .column > *:first-child { margin-top: 0; }
 #content .column { float: left; margin: 0 0.5em; }
+#content .columns > div:first-child { display: flex; }
+#content .columns .column { flex: 1 1 0; min-width: 0; }
 
 #content .columns.border { border: 0 none; }
 #content .columns-centered.border { border: 0 none; }
