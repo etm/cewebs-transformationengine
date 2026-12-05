@@ -8,7 +8,7 @@ services. This is also the description of how all parts of CEWebS work together:
 | `cewebs-transformationengine` | 9020 | websites                                                          |
 | `cewebs-aman`                 | 9021 | subscribing to services, configuration of services and the engine |
 | `cewebs-rman`                 | 9022 | reports of services, uses the data of the AMan                    |
-| `cewebs-didaktiki`            | 9023 | wiki                                                              |
+| `cewebs-didaktiki`            | 9023 | wiki service                                                             |
 | `cewebs-servicesbase`         |      | contracts (riddl) and code that is used by all services           |
 
 ## Installation
