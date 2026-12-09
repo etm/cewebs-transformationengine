@@ -471,8 +471,7 @@ var CEWebS_Administration = (function() {
         el('p', { html: c.string('apikeys_once') }),
         el('p', {}, el('input', { type: 'text', size: 36, style: 'font-family: monospace', readonly: true, value: key, onfocus: function(e) { e.target.select(); } })),
         el('p', { html: c.string('apikeys_example') }),
-        el('pre', {}, "curl -H 'Authorization: Bearer " + key + "' '" + example + "'"),
-        el('p', {}, ['[', el('a', { href: '?m=ADMIN' }, c.text('administration')), ']'])
+        el('pre', {}, "curl -H 'Authorization: Bearer " + key + "' '" + example + "'")
       ], c.string('apikeys_new'));
     }
 
