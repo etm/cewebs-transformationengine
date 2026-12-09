@@ -689,6 +689,122 @@
           <param name="maxLength">100</param>
         </data>
       </element>
+      <optional>
+        <element name="apikeys">
+          <cewebs:ui xml:lang="de">
+            <cewebs:label>Titel Schl&#xFC;ssel f&#xFC;r Programme</cewebs:label>
+          </cewebs:ui>
+          <data type="string"/>
+        </element>
+        <element name="apikeys_desc">
+          <cewebs:ui xml:lang="de">
+            <cewebs:label>Beschreibung Schl&#xFC;ssel f&#xFC;r Programme</cewebs:label>
+          </cewebs:ui>
+          <data type="string"/>
+        </element>
+        <element name="apikeys_new">
+          <cewebs:ui xml:lang="de">
+            <cewebs:label>Label und Titel neuer Schl&#xFC;ssel</cewebs:label>
+          </cewebs:ui>
+          <data type="string"/>
+        </element>
+        <element name="apikeys_new_desc">
+          <cewebs:ui xml:lang="de">
+            <cewebs:label>Beschreibung neuer Schl&#xFC;ssel</cewebs:label>
+          </cewebs:ui>
+          <data type="string"/>
+        </element>
+        <element name="apikeys_name">
+          <cewebs:ui xml:lang="de">
+            <cewebs:label>&#xDC;berschrift Name</cewebs:label>
+          </cewebs:ui>
+          <data type="string"/>
+        </element>
+        <element name="apikeys_person">
+          <cewebs:ui xml:lang="de">
+            <cewebs:label>&#xDC;berschrift Person</cewebs:label>
+          </cewebs:ui>
+          <data type="string"/>
+        </element>
+        <element name="apikeys_services">
+          <cewebs:ui xml:lang="de">
+            <cewebs:label>&#xDC;berschrift Services</cewebs:label>
+          </cewebs:ui>
+          <data type="string"/>
+        </element>
+        <element name="apikeys_expires">
+          <cewebs:ui xml:lang="de">
+            <cewebs:label>&#xDC;berschrift und Label Ablauf</cewebs:label>
+          </cewebs:ui>
+          <data type="string"/>
+        </element>
+        <element name="apikeys_expires_desc">
+          <cewebs:ui xml:lang="de">
+            <cewebs:label>Beschreibung Ablauf</cewebs:label>
+          </cewebs:ui>
+          <data type="string"/>
+        </element>
+        <element name="apikeys_created">
+          <cewebs:ui xml:lang="de">
+            <cewebs:label>Label erstellt</cewebs:label>
+          </cewebs:ui>
+          <data type="string"/>
+        </element>
+        <element name="apikeys_used">
+          <cewebs:ui xml:lang="de">
+            <cewebs:label>Label zuletzt verwendet</cewebs:label>
+          </cewebs:ui>
+          <data type="string"/>
+        </element>
+        <element name="apikeys_never">
+          <cewebs:ui xml:lang="de">
+            <cewebs:label>Label nie</cewebs:label>
+          </cewebs:ui>
+          <data type="string"/>
+        </element>
+        <element name="apikeys_del">
+          <cewebs:ui xml:lang="de">
+            <cewebs:label>Icon Schl&#xFC;ssel widerrufen</cewebs:label>
+          </cewebs:ui>
+          <data type="string"/>
+        </element>
+        <element name="apikeys_del_it">
+          <cewebs:ui xml:lang="de">
+            <cewebs:label>Frage Schl&#xFC;ssel widerrufen</cewebs:label>
+          </cewebs:ui>
+          <data type="string"/>
+        </element>
+        <element name="apikeys_save">
+          <cewebs:ui xml:lang="de">
+            <cewebs:label>Button Schl&#xFC;ssel erstellen</cewebs:label>
+          </cewebs:ui>
+          <data type="string"/>
+        </element>
+        <element name="apikeys_once">
+          <cewebs:ui xml:lang="de">
+            <cewebs:label>Hinweis neuer Schl&#xFC;ssel nur einmal sichtbar</cewebs:label>
+          </cewebs:ui>
+          <data type="string"/>
+        </element>
+        <element name="apikeys_example">
+          <cewebs:ui xml:lang="de">
+            <cewebs:label>Label Beispiel</cewebs:label>
+          </cewebs:ui>
+          <data type="string"/>
+        </element>
+        <element name="apikeys_error_name">
+          <cewebs:ui xml:lang="de">
+            <cewebs:label>Fehlermeldung Name fehlt</cewebs:label>
+          </cewebs:ui>
+          <data type="string"/>
+        </element>
+        <element name="apikeys_error_services">
+          <cewebs:ui xml:lang="de">
+            <cewebs:label>Fehlermeldung kein Service</cewebs:label>
+          </cewebs:ui>
+          <data type="string"/>
+        </element>
+      </optional>
     </element>
   </oneOrMore>
 </element>

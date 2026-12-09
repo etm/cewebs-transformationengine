@@ -102,4 +102,23 @@
     <error>Dieses Service ist zur Zeit nicht verf&#xFC;gbar.</error>
     <hyperlink>Link zu externer Seite</hyperlink>
     <spacer>Separator</spacer>
+    <apikeys>Schl&#xFC;ssel f&#xFC;r Programme</apikeys>
+    <apikeys_desc>Programme k&#xF6;nnen Services ohne Anmeldung verwenden. Sie schicken einen Schl&#xFC;ssel im Header "Authorization: Bearer {Schl&#xFC;ssel}", handeln als die Person des Schl&#xFC;ssels, aber nur in seinen Services, und nie als Administratoren.</apikeys_desc>
+    <apikeys_new>Neuer Schl&#xFC;ssel</apikeys_new>
+    <apikeys_new_desc>Die Services sehen die gew&#xE4;hlte Person, mit ihren Rechten, und zeigen sie in ihrer Geschichte. Eine eigene Person f&#xFC;r jedes Programm (bei den Benutzern, ohne Passwort) zeigt, wer was ge&#xE4;ndert hat, und kann getrennt gesperrt werden.</apikeys_new_desc>
+    <apikeys_name>Name (wof&#xFC;r der Schl&#xFC;ssel ist)</apikeys_name>
+    <apikeys_person>Person</apikeys_person>
+    <apikeys_services>Services</apikeys_services>
+    <apikeys_expires>L&#xE4;uft ab</apikeys_expires>
+    <apikeys_expires_desc>Leer: der Schl&#xFC;ssel gilt, bis er widerrufen wird.</apikeys_expires_desc>
+    <apikeys_created>Erstellt</apikeys_created>
+    <apikeys_used>Zuletzt verwendet</apikeys_used>
+    <apikeys_never>nie</apikeys_never>
+    <apikeys_del>Schl&#xFC;ssel widerrufen</apikeys_del>
+    <apikeys_del_it>Den Schl&#xFC;ssel widerrufen? Programme, die ihn verwenden, verlieren sofort den Zugriff.</apikeys_del_it>
+    <apikeys_save>Schl&#xFC;ssel erstellen</apikeys_save>
+    <apikeys_once>Der neue Schl&#xFC;ssel. Jetzt kopieren: er wird nicht gespeichert und kann nicht noch einmal angezeigt werden.</apikeys_once>
+    <apikeys_example>Beispiel:</apikeys_example>
+    <apikeys_error_name>Der Name ist verpflichtend.</apikeys_error_name>
+    <apikeys_error_services>Mindestens einen Service ausw&#xE4;hlen.</apikeys_error_services>
 </strings>

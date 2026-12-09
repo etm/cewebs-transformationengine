@@ -1,5 +1,7 @@
 <!--
   Everything the page of a site (index.html) needs. The user is identified by a cookie.
+  Programs send "Authorization: Bearer {key}" instead (see apikeys): they act as the person of
+  the key, but only for its services, and never as administrators.
 
   GET    /{site}/page                               user, texts, and menu. t is the current target
   POST   /{site}/session                            login
@@ -23,6 +25,9 @@
   GET    /{site}/services/{service}/entrypoints     pages menu points can link to
   GET    /{site}/menu                               menu points
   PUT    /{site}/menu                               replace all menu points, see menupoints.rng
+  GET    /{site}/apikeys                            keys for programs, persons and services for new ones
+  POST   /{site}/apikeys                            new key, the answer is the only time it is shown
+  DELETE /{site}/apikeys/{id}                       revoke, id is the hash of the key
 -->
 <description xmlns="http://riddl.org/ns/description/1.0" datatypeLibrary="http://www.w3.org/2001/XMLSchema-datatypes">
   <message name="all">
@@ -70,6 +75,16 @@
   </message>
   <message name="menu">
     <parameter name="menu" type="string"/>
+  </message>
+  <message name="apikey">
+    <parameter name="name" type="string"/>
+    <parameter name="person" type="string"/>
+    <oneOrMore>
+      <parameter name="service" type="string"/>
+    </oneOrMore>
+    <optional>
+      <parameter name="expires" type="string"/>
+    </optional>
   </message>
   <message name="xml">
     <parameter name="result" mimetype="text/xml"/>
@@ -125,6 +140,13 @@
       <resource relative="menu">
         <get out="xml"/>
         <put in="menu"/>
+      </resource>
+      <resource relative="apikeys">
+        <get out="xml"/>
+        <post in="apikey" out="xml"/>
+        <resource>
+          <delete/>
+        </resource>
       </resource>
     </resource>
   </resource>

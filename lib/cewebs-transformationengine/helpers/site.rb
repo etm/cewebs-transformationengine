@@ -1,11 +1,13 @@
 # Please see the LICENSE.GPL file for copyright and distribution information
 require 'digest/sha2'
+require 'json'
 require 'net/smtp'
 require 'openssl'
 
 module Engine
-  # what a menu point or link leads to, only services that are opened directly have a description
-  Target = Struct.new(:name,:description,:url,:instance,:key,:locked,:command,:parameters,:registry,:keyword_init => true)
+  # what a menu point or link leads to, only services that are opened directly have a description.
+  # service is the name of the service, also for menu points
+  Target = Struct.new(:name,:description,:url,:instance,:key,:locked,:command,:parameters,:registry,:service,:keyword_init => true)
 
   # A website is a directory with CEWebSData, anywhere in the root of the web server (see engine.xml).
   # Its name is the path, with : instead of /. The root itself is just :
@@ -16,6 +18,7 @@ module Engine
   #   CEWebSData/persons.xml   users, shared with the services
   #   CEWebSData/strings.xml   texts
   #   CEWebSData/sessions/     who is logged in
+  #   CEWebSData/apikeys/      keys for programs, for some services, as one person
   #   CEWebSData/resets/       links for a new password
   #   CEWebSData/attempts/     when somebody tried to log in
   #   CEWebSData/cache/        answers of the services, can be deleted at any time
@@ -127,6 +130,49 @@ module Engine
       FileUtils.rm_f(session(token)) if CEWebS::key?(token)
     end #}}}
 
+    ### keys for programs, they act as one person, but only for some services
+
+    # The key is only returned here, the site keeps its hash. expires is a Time or nil
+    def apikey_create(name,id,services,expires) #{{{
+      raise CEWebS::Error.new('name missing',400) if name.to_s.strip == ''
+      raise CEWebS::Error.new('user not found',404) if person(id).nil?
+      known = custom.find('/custom/registries/registry/service/@name').map(&:to_s)
+      raise CEWebS::Error.new('services missing',400) if services.empty? || !(services - known).empty?
+      token = CEWebS::key
+      FileUtils.mkdir_p(file('apikeys'),:mode => 0700)
+      File.write(apikey_file(token),JSON.generate(
+        'name' => name.strip, 'person' => id, 'services' => services.uniq, 'created' => Time.now.to_i, 'expires' => expires&.to_i
+      ),:perm => 0600)
+      # the time of the last use, never used yet
+      File.utime(Time.now,Time.at(0),apikey_file(token))
+      token
+    end #}}}
+
+    # id is the hash of the key, used is nil if the key has not been used yet
+    def apikeys #{{{
+      Dir.glob(file('apikeys','*')).filter_map do |f|
+        used = File.mtime(f).to_i
+        (JSON.parse(File.read(f)) rescue nil)&.merge('id' => File.basename(f), 'used' => used > 0 ? used : nil)
+      end.sort_by { |k| k['created'].to_i }
+    end #}}}
+
+    def apikey_revoke(id) #{{{
+      raise CEWebS::Error.new('key not found',404) unless id.to_s =~ /\A\h{64}\z/ && File.exist?(file('apikeys',id))
+      FileUtils.rm_f(file('apikeys',id))
+    end #}}}
+
+    # person and services, nil if the key is not valid (any more)
+    def apikey(token) #{{{
+      return nil unless CEWebS::key?(token) && File.exist?(apikey_file(token))
+      data = JSON.parse(File.read(apikey_file(token))) rescue nil
+      return nil if data.nil? || (data['expires'] && data['expires'].to_i <= Time.now.to_i)
+      person = person(data['person'])
+      return nil if person.nil?
+      # at most once a minute
+      File.utime(Time.now,Time.now,apikey_file(token)) if File.mtime(apikey_file(token)) < Time.now - 60 rescue nil
+      [person,data['services'].to_a]
+    end #}}}
+
     # all other sessions of the user end, and links for a new password
     def password(person,new,token) #{{{
       store(person,new)
@@ -197,7 +243,7 @@ module Engine
       end
       Target.new(
         :name => name, :description => description, :url => service.sfind('delivery'), :instance => service.sfind('instance'), :key => service.attributes['key'],
-        :locked => service.attributes['locked'] == 'true', :command => command, :parameters => parameters
+        :locked => service.attributes['locked'] == 'true', :command => command, :parameters => parameters, :service => service.attributes['name']
       )
     end #}}}
 
@@ -333,6 +379,7 @@ module Engine
     private
 
     def session(token); file('sessions',Digest::SHA256.hexdigest(token.to_s)); end
+    def apikey_file(token); file('apikeys',Digest::SHA256.hexdigest(token.to_s)); end
     def reset_file(token); file('resets',Digest::SHA256.hexdigest(token.to_s)); end
     def attempts(what,person); file('attempts',Digest::SHA256.hexdigest("#{what} #{person.attributes['id']}")); end
     def modify(&blk); XML::Smart.modify(file('custom.xml'),&blk); end

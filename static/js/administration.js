@@ -5,6 +5,7 @@
 // index.html?m=ADMIN_MENUPOINTS                          add a menu point
 // index.html?m=ADMIN_MENUPOINTS_EDIT&point={name}        change the labels and the target of a menu point
 // index.html?m=ADMIN_CEWEBS_LINK_INFO&service={service}  links to a service
+// index.html?m=ADMIN_APIKEYS_NEW                         new key for programs
 var CEWebS_Administration = (function() {
   var XMLNS = 'http://www.w3.org/XML/1998/namespace';
 
@@ -129,6 +130,7 @@ var CEWebS_Administration = (function() {
     var el = c.el;
     var services = await c.request('GET', 'services');
     var points = sortable(c, await c.request('GET', 'menu'));
+    var keys = await c.request('GET', 'apikeys');
     await c.bundle('jquery');
     c.show([
       el('h1', { html: c.string('config') }),
@@ -145,8 +147,43 @@ var CEWebS_Administration = (function() {
       ].concat(subscribed(c, services).map(function(s) { return service(c, s); }))),
       el('h1', { html: c.string('menupoints') }),
       el('p', { html: c.string('menupoints_desc') })
-    ].concat(points.nodes));
+    ].concat(points.nodes, apikeys(c, keys)));
     points.start();
+  }
+
+  /* ---- keys for programs ---- */
+
+  function day(iso) { return iso.substring(0, 10); }
+  // the names of the services, as service1, ... tell nothing
+  function servicenames(c, keys) {
+    return Object.fromEntries(c.all(c.all(keys, 'services')[0], 'service').map(function(s) { return [s.getAttribute('name'), s.textContent]; }));
+  }
+
+  function apikeys(c, keys) {
+    var el = c.el, names = servicenames(c, keys);
+    return [
+      el('h1', { html: c.string('apikeys') }),
+      el('p', { html: c.string('apikeys_desc') }),
+      el('table', { class: 'list margin-bottom-huge margin-left-huge' }, [
+        el('tr', {}, [
+          el('td', {}, '•'),
+          el('td', { colspan: 7 }, el('a', { href: '?m=ADMIN_APIKEYS_NEW' }, [icon(c, 'document-new', ''), ' ' + c.text('apikeys_new')]))
+        ])
+      ].concat(c.all(keys, 'apikey').map(function(k) {
+        return el('tr', {}, [
+          el('td', {}, '•'),
+          el('td', { class: 'margin-right-big' }, action(c, icon(c, 'edit-delete', c.text('apikeys_del')), function() {
+            if (confirm(c.text('apikeys_del_it'))) change(c, 'DELETE', 'apikeys/' + k.getAttribute('id'));
+          })),
+          el('td', { class: 'margin-right-big' }, el('em', {}, c.value(k, 'name'))),
+          el('td', { class: 'margin-right-big' }, c.value(k, 'person')),
+          el('td', { class: 'margin-right-big' }, c.all(k, 'service').map(function(s) { return names[s.textContent] || s.textContent; }).join(', ')),
+          el('td', { class: 'margin-right-big' }, c.text('apikeys_created') + ': ' + day(c.value(k, 'created'))),
+          el('td', { class: 'margin-right-big' }, c.text('apikeys_used') + ': ' + (day(c.value(k, 'used')) || c.text('apikeys_never'))),
+          el('td', {}, c.text('apikeys_expires') + ': ' + (day(c.value(k, 'expires')) || c.text('apikeys_never')))
+        ]);
+      })))
+    ];
   }
 
   /* ---- subscribe to a service ---- */
@@ -409,5 +446,56 @@ var CEWebS_Administration = (function() {
     where.update();
   }
 
-  return { ADMIN: overview, ADMIN_SERVICES: subscribe, ADMIN_MENUPOINTS: add, ADMIN_MENUPOINTS_EDIT: edit, ADMIN_CEWEBS_LINK_INFO: links };
+  /* ---- new key for programs ---- */
+
+  // the key is only shown once, after saving
+  async function newkey(c) {
+    var el = c.el;
+    var keys = await c.request('GET', 'apikeys');
+    var expires = new Date();
+    expires.setFullYear(expires.getFullYear() + 1);
+
+    async function submit(event) {
+      event.preventDefault();
+      var data = new FormData(event.target);
+      if (!data.get('name').trim()) return alert(c.text('apikeys_error_name'));
+      if (!data.getAll('service').length) return alert(c.text('apikeys_error_services'));
+      var key;
+      try {
+        key = c.value(c.all(await c.request('POST', 'apikeys', data), 'item')[0], 'key');
+      } catch (e) {
+        return alert(e.message);
+      }
+      var example = new URL(c.engine + 'content/document/show?t=' + data.get('service'), location.href).href;
+      c.show([
+        el('p', { html: c.string('apikeys_once') }),
+        el('p', {}, el('input', { type: 'text', size: 36, style: 'font-family: monospace', readonly: true, value: key, onfocus: function(e) { e.target.select(); } })),
+        el('p', { html: c.string('apikeys_example') }),
+        el('pre', {}, "curl -H 'Authorization: Bearer " + key + "' '" + example + "'"),
+        el('p', {}, ['[', el('a', { href: '?m=ADMIN' }, c.text('administration')), ']'])
+      ], c.string('apikeys_new'));
+    }
+
+    c.show([
+      el('p', { html: c.string('apikeys_new_desc') }),
+      el('form', { onsubmit: submit }, [
+        el('h2', { html: c.string('apikeys_name') }),
+        el('input', { type: 'text', name: 'name', size: 30 }),
+        el('h2', { html: c.string('apikeys_person') }),
+        el('select', { size: 1, name: 'person' }, c.all(c.all(keys, 'persons')[0], 'person').map(function(p) {
+          return el('option', { value: p.getAttribute('id') }, p.textContent + ' (' + p.getAttribute('id') + ')');
+        })),
+        el('h2', { html: c.string('apikeys_services') }),
+        el('div', {}, c.all(c.all(keys, 'services')[0], 'service').map(function(s) {
+          return el('div', {}, el('label', {}, [el('input', { type: 'checkbox', name: 'service', value: s.getAttribute('name') }), ' ', s.textContent]));
+        })),
+        el('h2', { html: c.string('apikeys_expires') }),
+        el('p', { html: c.string('apikeys_expires_desc') }),
+        el('input', { type: 'date', name: 'expires', value: expires.toISOString().substring(0, 10) }),
+        el('p', {}, el('input', { type: 'submit', value: c.text('apikeys_save') }))
+      ])
+    ], c.string('apikeys_new'));
+  }
+
+  return { ADMIN: overview, ADMIN_SERVICES: subscribe, ADMIN_MENUPOINTS: add, ADMIN_MENUPOINTS_EDIT: edit, ADMIN_CEWEBS_LINK_INFO: links, ADMIN_APIKEYS_NEW: newkey };
 })();

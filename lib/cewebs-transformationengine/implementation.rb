@@ -105,6 +105,30 @@ module Engine
       end
     end
 
+    # the keys, and the persons and services a new one can have
+    template :apikeys do
+      apikeys_ do
+        @site.apikeys.each do |k|
+          apikey_ :id => k['id'] do
+            name_ k['name']
+            person_ k['person']
+            k['services'].to_a.each { |s| service_ s }
+            created_ Time.at(k['created'].to_i).iso8601
+            used_ Time.at(k['used']).iso8601 if k['used']
+            expires_ Time.at(k['expires']).iso8601 if k['expires']
+          end
+        end
+        persons_ do
+          XML::Smart.open(@site.file('persons.xml')).find('/persons/person').each { |p| person_ p.attributes['name'], :id => p.attributes['id'] }
+          nil
+        end
+        services_ do
+          @site.custom.find('/custom/registries/registry/service').each { |s| service_ s.sfind('comment'), :name => s.attributes['name'] }
+          nil
+        end
+      end
+    end
+
     def initialize(site,user,language,target=nil)
       @site, @user, @language, @target = site, user, language, target
     end
@@ -123,8 +147,14 @@ module Engine
         @begin    = clock
         @times    = {}
         @site     = Site.new(@r[0])
-        @token    = @h['COOKIE'].to_s[/(?:\A|;\s*)#{cookie}=(\h{32})/,1]
-        @user     = @site.user(@token)
+        # programs send a key instead of the cookie, it only allows some services (scope)
+        if (key = @h['AUTHORIZATION'].to_s[/\ABearer\s+(\S+)\s*\z/i,1])
+          @user, @scope = @site.apikey(key)
+          raise CEWebS::Error.new('invalid key',401) if @user.nil?
+        else
+          @token  = @h['COOKIE'].to_s[/(?:\A|;\s*)#{cookie}=(\h{32})/,1]
+          @user   = @site.user(@token)
+        end
         @language = languages
         send(@a[0])
       end
@@ -133,8 +163,10 @@ module Engine
     private
 
     def cookie; "cewebs_#{@site.name.gsub(/\W/,'_')}"; end
-    def admin?;  @user && @user.attributes['admin'] == 'true'; end
-    def report?; @user && %w{true limited}.include?(@user.attributes['admin']); end
+    # never with a key, even if its person is an administrator
+    def admin?;  @scope.nil? && @user && @user.attributes['admin'] == 'true'; end
+    def report?; @scope.nil? && @user && %w{true limited}.include?(@user.attributes['admin']); end
+    def scope?(target); @scope.nil? || @scope.include?(target.service); end
     def allow(condition); raise CEWebS::Error.new('not allowed',@user ? 403 : 401) unless condition; end
     def text(index); @p[index].value.to_s.dup.force_encoding('UTF-8').scrub; end
     def answer(template,target=nil) #{{{
@@ -193,7 +225,7 @@ module Engine
     end #}}}
 
     def password #{{{
-      allow @user
+      allow @user && @scope.nil?
       # the password of a mail account can not be changed here
       raise CEWebS::Error.new('wrong password',403) if @user.attributes['pass'].to_s == '' || !@site.password?(@user,text(0))
       raise CEWebS::Error.new('password missing',400) if text(1) == ''
@@ -276,6 +308,28 @@ module Engine
       @site.menu = text(0)
       []
     end #}}}
+    def apikeys #{{{
+      allow admin?
+      answer :apikeys
+    end #}}}
+    # the only time the key is shown, expires is a day (yyyy-mm-dd) or empty
+    def apikey #{{{
+      allow admin?
+      value = lambda { |name| @p.value(name).to_s.dup.force_encoding('UTF-8').scrub }
+      services = @p.select { |p| p.name == 'service' }.map { |p| p.value.to_s }
+      expires = nil
+      if (day = value.call('expires')) != ''
+        y, m, d = day.match(/\A(\d{4})-(\d\d)-(\d\d)\z/)&.captures&.map(&:to_i)
+        raise CEWebS::Error.new('invalid date',400) unless y && Date.valid_date?(y,m,d)
+        expires = Time.new(y,m,d,23,59,59)
+      end
+      xml :list, [{ :key => @site.apikey_create(value.call('name'),value.call('person'),services,expires) }]
+    end #}}}
+    def revoke #{{{
+      allow admin?
+      @site.apikey_revoke(@r[2])
+      []
+    end #}}}
 
     ### content
 
@@ -286,6 +340,7 @@ module Engine
       target  = @site.target(@p.value('t').to_s,subject.is_a?(String) ? subject : nil)
       allow admin?  if target.name == Site::ADMINISTRATION
       allow report? if target.name == Site::REPORT
+      allow scope?(target)
       raise CEWebS::Error.new(@site.strings(@language).sfind('error'),503) if target.locked
 
       paras = parameters(target)
@@ -343,7 +398,7 @@ module Engine
     # request the page again, nil if the user can not see it
     def hit(name,href,words) #{{{
       target = @site.target(name)
-      return nil if target.locked
+      return nil if target.locked || !scope?(target)
       url   = transform(target,href)
       query = URI.decode_www_form(url.split('?',2)[1].to_s)
       paras = query.filter_map { |k,v| Riddl::Parameter::Simple.new($1,v) if k =~ /\ACEWebS_(.+)/ }
@@ -507,6 +562,13 @@ module Engine
         on resource 'menu' do
           run DoSite, :menu if get
           run DoSite, :menu! if put 'menu'
+        end
+        on resource 'apikeys' do
+          run DoSite, :apikeys if get
+          run DoSite, :apikey if post 'apikey'
+          on resource do
+            run DoSite, :revoke if delete
+          end
         end
       end
     end

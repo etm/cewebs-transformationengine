@@ -441,5 +441,5 @@ var CEWebS = (function() {
   }
   document.addEventListener('DOMContentLoaded', start);
 
-  return { el: el, all: all, value: value, string: string, text: text, plain: plain, request: request, show: show, bundle: bundle };
+  return { el: el, all: all, value: value, string: string, text: text, plain: plain, request: request, show: show, bundle: bundle, engine: engine };
 })();
